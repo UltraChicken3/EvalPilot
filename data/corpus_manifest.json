@@ -1,0 +1,64 @@
+{
+    "documents" : [
+        {
+            "name" : "precision_score",
+            "url" : "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html",
+            "topic" : "classification_metrics",
+            "document_type" : "api_reference"
+        },
+        {
+            "name" : "recall_score",
+            "url" : "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html",
+            "topic" : "classification_metrics",
+            "document_type" : "api_reference"
+        },
+        {
+            "name" : "f1_score",
+            "url" : "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+            "topic" : "classification_metrics",
+            "document_type" : "api_reference"
+        },
+        {
+            "name" : "average_precision_score",
+            "url" : "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html",
+            "topic" : "classification_metrics",
+            "document_type" : "api_reference"
+        },
+        {
+            "name" : "roc_auc_score",
+            "url" : "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html",
+            "topic" : "classification_metrics",
+            "document_type" : "api_reference"
+        },
+        {
+            "name" : "confusion_matrix",
+            "url" : "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html",
+            "topic" : "classification_metrics",
+            "document_type" : "api_reference"
+        },
+        {
+            "name" : "precision_recall_curve",
+            "url" : "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_curve.html",
+            "topic" : "classification_metrics",
+            "document_type" : "api_reference"
+        },
+        {
+            "name" : "classification_threshold_tuning",
+            "url" : "https://scikit-learn.org/stable/modules/classification_threshold.html",
+            "topic" : "decision_thresholds",
+            "document_type" : "user_guide"
+        },
+        {
+            "name" : "classification_metrics",
+            "url" : "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+            "topic" : "model_evaluation",
+            "document_type" : "user_guide"
+        },  
+        {
+            "name" : "precision_recall_example",
+            "url" : "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+            "topic" : "classification_metrics",
+            "document_type" : "examples"
+        }
+    ]
+}
