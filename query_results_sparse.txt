@@ -1,0 +1,614 @@
+Chunk ID: sklearn_precision_score#008
+ Score: 5.151791263536752
+ Search Text: scikit-learn
+precision_score
+
+0.33
+>>> precision_score(y_true, y_pred, average='weighted')
+0.22
+>>> precision_score(y_true, y_pred, average=None)
+array([0.66, 0.        , 0.        ])
+>>> y_pred = [0, 0, 0, 0, 0, 0]
+>>> precision_score(y_true, y_pred, average=None)
+array([0.33, 0.        , 0.        ])
+>>> precision_score(y_true, y_pred, average=None, zero_division=1)
+array([0.33, 1.        , 1.        ])
+>>> precision_score(y_true, y_pred, average=None, zero_division=np.nan)
+array([0.33,        nan,        nan])
+```
+
+
+Chunk ID: sklearn_precision_score#007
+ Score: 4.953023834911928
+ Search Text: scikit-learn
+precision_score
+
+Notes  
+When `true positive + false positive == 0`, precision returns 0 and
+raises `UndefinedMetricWarning`. This behavior can be
+modified with `zero_division`.  
+Examples  
+```
+>>> import numpy as np
+>>> from sklearn.metrics import precision_score
+>>> y_true = [0, 1, 2, 0, 1, 2]
+>>> y_pred = [0, 2, 1, 0, 0, 1]
+>>> precision_score(y_true, y_pred, average='macro')
+0.22
+>>> precision_score(y_true, y_pred, average='micro')
+0.33
+>>> precision_score(y_true, y_pred, average='weighted')
+0.22
+
+
+Chunk ID: sklearn_precision_score#009
+ Score: 4.295814902223549
+ Search Text: scikit-learn
+precision_score
+
+array([0.33,        nan,        nan])
+```  
+```
+>>> # multilabel classification
+>>> y_true = [[0, 0, 0], [1, 1, 1], [0, 1, 1]]
+>>> y_pred = [[0, 0, 0], [1, 1, 1], [1, 1, 0]]
+>>> precision_score(y_true, y_pred, average=None)
+array([0.5, 1. , 1. ])
+```
+
+
+Chunk ID: sklearn_precision_score#000
+ Score: 3.947600996282062
+ Search Text: scikit-learn
+precision_score
+
+# precision_score  
+sklearn.metrics.precision_score(*y_true*, *y_pred*, *\**, *labels=None*, *pos_label=1*, *average='binary'*, *sample_weight=None*, *zero_division='warn'*)[source]
+:   Compute the precision.  
+The precision is the ratio `tp / (tp + fp)` where `tp` is the number of
+true positives and `fp` the number of false positives. The precision is
+intuitively the ability of the classifier not to label as positive a sample
+that is negative.  
+The best value is 1 and the worst value is 0.  
+Support beyond binary targets is achieved by treating multiclass
+and multilabel data as a collection of binary problems, one for each
+label. For the binary case, setting `average='binary'` will return
+
+
+Chunk ID: sklearn_classification_metrics#005
+ Score: 2.8763061444017937
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+
+| `multilabel_confusion_matrix`(y_true,y_pred,\*) | Compute a confusion matrix for each class or sample. |
+| `precision_recall_fscore_support`(y_true,...) | Compute precision, recall, F-measure and support for each class. |
+| `precision_score`(y_true,y_pred,\*[,labels,...]) | Compute the precision. |
+| `recall_score`(y_true,y_pred,\*[,labels,...]) | Compute the recall. |
+| `roc_auc_score`(y_true,y_score,\*[,average,...]) | Compute Area Under the Receiver Operating Characteristic Curve (ROC AUC) from prediction scores. |
+
+
+Chunk ID: sklearn_f1_score#009
+ Score: 4.726508155259413
+ Search Text: scikit-learn
+f1_score
+
+>>> # binary classification
+>>> y_true_empty = [0, 0, 0, 0, 0, 0]
+>>> y_pred_empty = [0, 0, 0, 0, 0, 0]
+>>> f1_score(y_true_empty, y_pred_empty)
+0.0...
+>>> f1_score(y_true_empty, y_pred_empty, zero_division=1.0)
+1.0...
+>>> f1_score(y_true_empty, y_pred_empty, zero_division=np.nan)
+nan...
+```  
+```
+>>> # multilabel classification
+>>> y_true = [[0, 0, 0], [1, 1, 1], [0, 1, 1]]
+
+
+Chunk ID: sklearn_recall_score#009
+ Score: 4.561259511753682
+ Search Text: scikit-learn
+recall_score
+
+>>> recall_score(y_true, y_pred, average=None, zero_division=1)
+array([0.5, 1. , 1. ])
+>>> recall_score(y_true, y_pred, average=None, zero_division=np.nan)
+array([0.5, nan, nan])
+```  
+```
+>>> # multilabel classification
+>>> y_true = [[0, 0, 0], [1, 1, 1], [0, 1, 1]]
+>>> y_pred = [[0, 0, 0], [1, 1, 1], [1, 1, 0]]
+>>> recall_score(y_true, y_pred, average=None)
+array([1. , 1. , 0.5])
+```
+
+
+Chunk ID: sklearn_precision_score#008
+ Score: 4.491467892773172
+ Search Text: scikit-learn
+precision_score
+
+0.33
+>>> precision_score(y_true, y_pred, average='weighted')
+0.22
+>>> precision_score(y_true, y_pred, average=None)
+array([0.66, 0.        , 0.        ])
+>>> y_pred = [0, 0, 0, 0, 0, 0]
+>>> precision_score(y_true, y_pred, average=None)
+array([0.33, 0.        , 0.        ])
+>>> precision_score(y_true, y_pred, average=None, zero_division=1)
+array([0.33, 1.        , 1.        ])
+>>> precision_score(y_true, y_pred, average=None, zero_division=np.nan)
+array([0.33,        nan,        nan])
+```
+
+
+Chunk ID: sklearn_recall_score#008
+ Score: 3.4272890976252266
+ Search Text: scikit-learn
+recall_score
+
+>>> recall_score(y_true, y_pred, average='macro')
+0.33
+>>> recall_score(y_true, y_pred, average='micro')
+0.33
+>>> recall_score(y_true, y_pred, average='weighted')
+0.33
+>>> recall_score(y_true, y_pred, average=None)
+array([1., 0., 0.])
+>>> y_true = [0, 0, 0, 0, 0, 0]
+>>> recall_score(y_true, y_pred, average=None)
+array([0.5, 0. , 0. ])
+>>> recall_score(y_true, y_pred, average=None, zero_division=1)
+
+
+Chunk ID: sklearn_precision_score#007
+ Score: 3.2204824220328034
+ Search Text: scikit-learn
+precision_score
+
+Notes  
+When `true positive + false positive == 0`, precision returns 0 and
+raises `UndefinedMetricWarning`. This behavior can be
+modified with `zero_division`.  
+Examples  
+```
+>>> import numpy as np
+>>> from sklearn.metrics import precision_score
+>>> y_true = [0, 1, 2, 0, 1, 2]
+>>> y_pred = [0, 2, 1, 0, 0, 1]
+>>> precision_score(y_true, y_pred, average='macro')
+0.22
+>>> precision_score(y_true, y_pred, average='micro')
+0.33
+>>> precision_score(y_true, y_pred, average='weighted')
+0.22
+
+
+Chunk ID: sklearn_precision_score#007
+ Score: 4.171833130982658
+ Search Text: scikit-learn
+precision_score
+
+Notes  
+When `true positive + false positive == 0`, precision returns 0 and
+raises `UndefinedMetricWarning`. This behavior can be
+modified with `zero_division`.  
+Examples  
+```
+>>> import numpy as np
+>>> from sklearn.metrics import precision_score
+>>> y_true = [0, 1, 2, 0, 1, 2]
+>>> y_pred = [0, 2, 1, 0, 0, 1]
+>>> precision_score(y_true, y_pred, average='macro')
+0.22
+>>> precision_score(y_true, y_pred, average='micro')
+0.33
+>>> precision_score(y_true, y_pred, average='weighted')
+0.22
+
+
+Chunk ID: sklearn_recall_score#007
+ Score: 3.9964508972411332
+ Search Text: scikit-learn
+recall_score
+
+`PrecisionRecallDisplay.from_estimator`
+:   Plot precision-recall curve given an estimator and some data.  
+`PrecisionRecallDisplay.from_predictions`
+:   Plot precision-recall curve given binary class predictions.  
+Notes  
+When `true positive + false negative == 0`, recall returns 0 and raises
+`UndefinedMetricWarning`. This behavior can be modified with
+`zero_division`.  
+Examples  
+```
+>>> import numpy as np
+>>> from sklearn.metrics import recall_score
+>>> y_true = [0, 1, 2, 0, 1, 2]
+>>> y_pred = [0, 2, 1, 0, 0, 1]
+>>> recall_score(y_true, y_pred, average='macro')
+0.33
+
+
+Chunk ID: sklearn_classification_metrics#125
+ Score: 3.6163735698359893
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.19. Class likelihood ratios
+
+`class_likelihood_ratios` raises an `UndefinedMetricWarning` and returns
+`np.nan` by default to avoid pollution when averaging over cross-validation folds.
+Users can set return values in case of a division by zero with the
+`replace_undefined_by` param.  
+For a worked-out demonstration of the `class_likelihood_ratios` function,
+see the example below.  
+References  
+* Wikipedia entry for Likelihood ratios in diagnostic testing
+* Brenner, H., & Gefeller, O. (1997).
+Variation of sensitivity, specificity, likelihood ratios and predictive
+values with disease prevalence. Statistics in medicine, 16(9), 981-991.
+
+
+Chunk ID: sklearn_f1_score#007
+ Score: 3.5823045229728643
+ Search Text: scikit-learn
+f1_score
+
+`jaccard_score`
+:   Compute the Jaccard similarity coefficient score.  
+`multilabel_confusion_matrix`
+:   Compute a confusion matrix for each class or sample.  
+Notes  
+When `true positive + false positive + false negative == 0` (i.e. a class
+is completely absent from both `y_true` or `y_pred`), f-score is
+undefined. In such cases, by default f-score will be set to 0.0, and
+`UndefinedMetricWarning` will be raised. This behavior can be modified by
+setting the `zero_division` parameter.  
+References  
+[1]  
+Wikipedia entry for the F1-score.  
+Examples  
+```
+>>> import numpy as np
+>>> from sklearn.metrics import f1_score
+>>> y_true = [0, 1, 2, 0, 1, 2]
+
+
+Chunk ID: sklearn_precision_score#006
+ Score: 3.4211548483028795
+ Search Text: scikit-learn
+precision_score
+
+:   Precision of the positive class in binary classification or weighted
+average of the precision of each class for the multiclass task.  
+See also  
+`precision_recall_fscore_support`
+:   Compute precision, recall, F-measure and support for each class.  
+`recall_score`
+:   Compute the ratio `tp / (tp + fn)` where `tp` is the number of true positives and `fn` the number of false negatives.  
+`PrecisionRecallDisplay.from_estimator`
+:   Plot precision-recall curve given an estimator and some data.  
+`PrecisionRecallDisplay.from_predictions`
+:   Plot precision-recall curve given binary class predictions.  
+`multilabel_confusion_matrix`
+:   Compute a confusion matrix for each class or sample.  
+Notes  
+When `true positive + false positive == 0`, precision returns 0 and
+raises `UndefinedMetricWarning`. This behavior can be
+
+
+Chunk ID: sklearn_classification_threshold_tuning#000
+ Score: 5.958362875987374
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+
+# 3.3. Tuning the decision threshold for class prediction  
+Classification is best divided into two parts:  
+* the statistical problem of learning a model to predict, ideally, class probabilities;
+* the decision problem to take concrete action based on those probability predictions.  
+Let�s take a straightforward example related to weather forecasting: the first point is
+related to answering �what is the chance that it will rain tomorrow?� while the second
+point is related to answering �should I take an umbrella tomorrow?�.  
+When it comes to the scikit-learn API, the first point is addressed by providing scores
+using predict_proba or decision_function. The former returns conditional
+probability estimates \(P(y|X)\) for each class, while the latter returns a decision
+score for each class.  
+The decision corresponding to the labels is obtained with predict. In binary
+classification, a decision rule or action is then defined by thresholding the scores,
+
+
+Chunk ID: sklearn_classification_metrics#044
+ Score: 4.97949856388918
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.9. Precision, recall and F-measures
+3.4.4.9.1. Binary classification
+
+In this context, we can define the notions of precision and recall:  
+\[\text{precision} = \frac{\text{tp}}{\text{tp} + \text{fp}},\]  
+\[\text{recall} = \frac{\text{tp}}{\text{tp} + \text{fn}},\]  
+(Sometimes recall is also called ��sensitivity��)  
+F-measure is the weighted harmonic mean of precision and recall, with precision�s
+contribution to the mean weighted by some parameter \(\beta\):  
+\[F_\beta = (1 + \beta^2) \frac{\text{precision} \times \text{recall}}{\beta^2 \text{precision} + \text{recall}}\]
+
+
+Chunk ID: sklearn_classification_metrics#097
+ Score: 4.977951112428472
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.15. Receiver operating characteristic (ROC)
+3.4.4.15.2. Multi-class case
+
+case. This algorithm is used by setting the keyword argument `multiclass`
+to `'ovo'` and `average` to `'macro'`.  
+The [HT2001] multiclass AUC metric can be extended to be weighted by the
+prevalence:  
+\[\frac{1}{c(c-1)}\sum_{j=1}^{c}\sum_{k > j}^c p(j \cup k)(
+\text{AUC}(j | k) + \text{AUC}(k | j))\]  
+where \(c\) is the number of classes. This algorithm is used by setting
+the keyword argument `multiclass` to `'ovo'` and `average` to
+`'weighted'`. The `'weighted'` option returns a prevalence-weighted average
+as described in [FC2009].  
+One-vs-rest Algorithm
+
+
+Chunk ID: sklearn_recall_score#004
+ Score: 4.927141054769002
+ Search Text: scikit-learn
+recall_score
+
+`'binary'`:
+:   Only report results for the class specified by `pos_label`.
+This is applicable only if targets (`y_{true,pred}`) are binary.  
+`'micro'`:
+:   Calculate metrics globally by counting the total true positives,
+false negatives and false positives.  
+`'macro'`:
+:   Calculate metrics for each label, and find their unweighted
+mean. This does not take label imbalance into account.  
+`'weighted'`:
+:   Calculate metrics for each label, and find their average weighted
+by support (the number of true instances for each label). This
+alters �macro� to account for label imbalance; it can result in an
+F-score that is not between precision and recall. Weighted recall
+is equal to accuracy.  
+`'samples'`:
+:   Calculate metrics for each instance, and find their average (only
+meaningful for multilabel classification where this differs from
+
+
+Chunk ID: sklearn_precision_score#004
+ Score: 4.251348039270368
+ Search Text: scikit-learn
+precision_score
+
+`'binary'`:
+:   Only report results for the class specified by `pos_label`.
+This is applicable only if targets (`y_{true,pred}`) are binary.  
+`'micro'`:
+:   Calculate metrics globally by counting the total true positives,
+false negatives and false positives.  
+`'macro'`:
+:   Calculate metrics for each label, and find their unweighted
+mean. This does not take label imbalance into account.  
+`'weighted'`:
+:   Calculate metrics for each label, and find their average weighted
+by support (the number of true instances for each label). This
+alters �macro� to account for label imbalance; it can result in an
+F-score that is not between precision and recall.  
+`'samples'`:
+:   Calculate metrics for each instance, and find their average (only
+meaningful for multilabel classification where this differs from
+`accuracy_score`).
+
+
+Chunk ID: sklearn_precision_recall_example#004
+ Score: 17.322031080833423
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+
+new results may all be true positives, which will increase precision. If the
+previous threshold was about right or too low, further lowering the threshold
+will introduce false positives, decreasing precision.  
+Recall is defined as \(\frac{T_p}{T_p+F_n}\), where \(T_p+F_n\) does
+not depend on the classifier threshold. Changing the classifier threshold can only
+change the numerator, \(T_p\). Lowering the classifier
+threshold may increase recall, by increasing the number of true positive
+results. It is also possible that lowering the threshold may leave recall
+unchanged, while the precision fluctuates. Thus, precision does not necessarily
+decrease with recall.  
+The relationship between recall and precision can be observed in the
+stairstep area of the plot - at the edges of these steps a small change
+in the threshold considerably reduces precision, with only a minor gain in
+recall.
+
+
+Chunk ID: sklearn_precision_recall_example#003
+ Score: 11.53468602498808
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+
+accurate results (high precision), as well as returning a majority of all relevant
+results (high recall).  
+A system with high recall but low precision returns most of the relevant items, but
+the proportion of returned results that are incorrectly labeled is high. A
+system with high precision but low recall is just the opposite, returning very
+few of the relevant items, but most of its predicted labels are correct when compared
+to the actual labels. An ideal system with high precision and high recall will
+return most of the relevant items, with most results labeled correctly.  
+The definition of precision (\(\frac{T_p}{T_p + F_p}\)) shows that lowering
+the threshold of a classifier may increase the denominator, by increasing the
+number of results returned. If the threshold was previously set too high, the
+new results may all be true positives, which will increase precision. If the
+previous threshold was about right or too low, further lowering the threshold
+
+
+Chunk ID: sklearn_precision_recall_example#038
+ Score: 11.254909332270339
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+In multi-label settings
+
+## In multi-label settings  
+The precision-recall curve does not support the multilabel setting. However,
+one can decide how to handle this case. We show such an example below.
+
+
+Chunk ID: sklearn_classification_metrics#037
+ Score: 8.878310094053823
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.9. Precision, recall and F-measures
+
+from the ground truth label and a score given by the classifier
+by varying a decision threshold.  
+The `average_precision_score` function computes the
+average precision
+(AP) from prediction scores. The value is between 0 and 1 and higher is better.
+AP is defined as  
+\[\text{AP} = \sum_n (R_n - R_{n-1}) P_n\]  
+where \(P_n\) and \(R_n\) are the precision and recall at the
+nth threshold. With random predictions, the AP is the fraction of positive
+samples.  
+References [Manning2008] and [Everingham2010] present alternative variants of
+AP that interpolate the precision-recall curve. Currently,
+`average_precision_score` does not implement any interpolated variant.
+References [Davis2006] and [Flach2015] describe why a linear interpolation of
+
+
+Chunk ID: sklearn_classification_threshold_tuning#006
+ Score: 8.811324297571762
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+3.3.1. Post-tuning the decision threshold
+3.3.1.1. Options to tune the decision threshold
+
+`make_scorer`. Refer to Callable scorers to get
+information to define your own scoring function. For instance, we show how to pass
+the information to the scorer that the label of interest is `0` when maximizing the
+`f1_score`:  
+```
+>>> from sklearn.linear_model import LogisticRegression
+>>> from sklearn.model_selection import TunedThresholdClassifierCV
+>>> from sklearn.metrics import make_scorer, f1_score
+>>> X, y = make_classification(
+...   n_samples=1_000, weights=[0.1, 0.9], random_state=0)
+>>> pos_label = 0
+>>> scorer = make_scorer(f1_score, pos_label=pos_label)
+>>> base_model = LogisticRegression()
+
+
+Chunk ID: sklearn_classification_threshold_tuning#008
+ Score: 12.794692123497029
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+3.3.1. Post-tuning the decision threshold
+3.3.1.2. Important notes regarding the internal cross-validation
+
+### 3.3.1.2. Important notes regarding the internal cross-validation  
+By default `TunedThresholdClassifierCV` uses a 5-fold
+stratified cross-validation to tune the decision threshold. The parameter `cv` allows to
+control the cross-validation strategy. It is possible to bypass cross-validation by
+setting `cv="prefit"` and providing a fitted classifier. In this case, the decision
+threshold is tuned on the data provided to the `fit` method.  
+However, you should be extremely careful when using this option. You should never use
+the same data for training the classifier and tuning the decision threshold due to the
+risk of overfitting. Refer to the following example section for more details (cf.
+Consideration regarding model refitting and cross-validation). If you have limited resources, consider using
+a float number for `cv` to limit to an internal single train-test split.
+
+
+Chunk ID: sklearn_classification_threshold_tuning#007
+ Score: 11.254757613331359
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+3.3.1. Post-tuning the decision threshold
+3.3.1.1. Options to tune the decision threshold
+
+>>> base_model = LogisticRegression()
+>>> model = TunedThresholdClassifierCV(base_model, scoring=scorer)
+>>> scorer(model.fit(X, y), X, y)
+0.88
+>>> # compare it with the internal score found by cross-validation
+>>> model.best_score_
+np.float64(0.86)
+```
+
+
+Chunk ID: sklearn_classification_metrics#110
+ Score: 9.113044044091975
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.17. Zero one loss
+
+>>> zero_one_loss(np.array([[0, 1], [1, 1]]), np.ones((2, 2)),  normalize=False)
+1.0
+```  
+Examples  
+* See Recursive feature elimination with cross-validation
+for an example of zero one loss usage to perform recursive feature
+elimination with cross-validation.
+
+
+Chunk ID: sklearn_classification_metrics#031
+ Score: 8.318941323982086
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.7. Classification report
+
+accuracy                           0.60         5
+macro avg       0.56      0.50      0.49         5
+weighted avg       0.67      0.60      0.59         5
+```  
+Examples  
+* See Recognizing hand-written digits
+for an example of classification report usage for
+hand-written digits.
+* See Custom refit strategy of a grid search with cross-validation
+for an example of classification report usage for
+grid search with nested cross-validation.
+
+
+Chunk ID: sklearn_precision_recall_example#048
+ Score: 7.477332361671062
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+In multi-label settings
+Plot Precision-Recall curve for each class and iso-f1 curves
+
+plt.show()
+```  
+**Total running time of the script:** (0 minutes 0.280 seconds)  
+`Download Jupyter notebook: plot_precision_recall.ipynb`  
+`Download Python source code: plot_precision_recall.py`  
+`Download zipped: plot_precision_recall.zip`  
+Related examples  
+Custom refit strategy of a grid search with cross-validation  
+Custom refit strategy of a grid search with cross-validation  
+Visualizations with Display Objects  
+Visualizations with Display Objects  
+Sparse inverse covariance estimation  
+Sparse inverse covariance estimation  
+Post-tuning the decision threshold for cost-sensitive learning  
+Post-tuning the decision threshold for cost-sensitive learning  
+Gallery generated by Sphinx-Gallery

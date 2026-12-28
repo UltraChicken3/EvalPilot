@@ -1,0 +1,713 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 2017.77it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Batches:   0%|          | 0/9 [00:00<?, ?it/s]
+Batches:  11%|#1        | 1/9 [00:01<00:09,  1.14s/it]
+Batches:  22%|##2       | 2/9 [00:02<00:07,  1.10s/it]
+Batches:  33%|###3      | 3/9 [00:03<00:06,  1.09s/it]
+Batches:  44%|####4     | 4/9 [00:04<00:05,  1.01s/it]
+Batches:  56%|#####5    | 5/9 [00:04<00:03,  1.08it/s]
+Batches:  67%|######6   | 6/9 [00:05<00:02,  1.14it/s]
+Batches:  78%|#######7  | 7/9 [00:06<00:01,  1.16it/s]
+Batches:  89%|########8 | 8/9 [00:07<00:00,  1.24it/s]
+Batches: 100%|##########| 9/9 [00:07<00:00,  1.24it/s]
+
+Query: 'precision_score'
+==================================================
+Chunk ID: sklearn_precision_score#000
+ Score: 0.6766
+ Search Text: scikit-learn
+precision_score
+
+# precision_score  
+sklearn.metrics.precision_score(*y_true*, *y_pred*, *\**, *labels=None*, *pos_label=1*, *average='binary'*, *sample_weight=None*, *zero_division='warn'*)[source]
+:   Compute the precision.  
+The precision is the ratio `tp / (tp + fp)` where `tp` is t
+
+
+Chunk ID: sklearn_precision_score#006
+ Score: 0.6373
+ Search Text: scikit-learn
+precision_score
+
+:   Precision of the positive class in binary classification or weighted
+average of the precision of each class for the multiclass task.  
+See also  
+`precision_recall_fscore_support`
+:   Compute precision, recall, F-measure and support for each class.  
+`recall_score`
+
+
+
+Chunk ID: sklearn_recall_score#006
+ Score: 0.6162
+ Search Text: scikit-learn
+recall_score
+
+:   **recall**: float (if average is not None) or array of float of shape (n_unique_labels,)
+:   Recall of the positive class in binary classification or weighted
+average of the recall of each class for the multiclass task.  
+See also  
+`precision_recall_fscore_support`
+: 
+
+
+Chunk ID: sklearn_precision_score#007
+ Score: 0.6133
+ Search Text: scikit-learn
+precision_score
+
+Notes  
+When `true positive + false positive == 0`, precision returns 0 and
+raises `UndefinedMetricWarning`. This behavior can be
+modified with `zero_division`.  
+Examples  
+```
+>>> import numpy as np
+>>> from sklearn.metrics import precision_score
+>>> y_true = [0, 1, 2
+
+
+Chunk ID: sklearn_precision_score#009
+ Score: 0.6127
+ Search Text: scikit-learn
+precision_score
+
+array([0.33,        nan,        nan])
+```  
+```
+>>> # multilabel classification
+>>> y_true = [[0, 0, 0], [1, 1, 1], [0, 1, 1]]
+>>> y_pred = [[0, 0, 0], [1, 1, 1], [1, 1, 0]]
+>>> precision_score(y_true, y_pred, average=None)
+array([0.5, 1. , 1. ])
+```
+
+
+
+Query: 'zero_division'
+==================================================
+Chunk ID: sklearn_classification_metrics#045
+ Score: 0.4377
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.9. Precision, recall and F-measures
+3.4.4.9.1. Binary classification
+
+To avoid division by zero when precision and recall are zero, Scikit-Learn calculates F-measure with this
+otherwise-equivalent formula:  
+\[F_\beta = \frac{(1
+
+
+Chunk ID: sklearn_precision_score#007
+ Score: 0.4340
+ Search Text: scikit-learn
+precision_score
+
+Notes  
+When `true positive + false positive == 0`, precision returns 0 and
+raises `UndefinedMetricWarning`. This behavior can be
+modified with `zero_division`.  
+Examples  
+```
+>>> import numpy as np
+>>> from sklearn.metrics import precision_score
+>>> y_true = [0, 1, 2
+
+
+Chunk ID: sklearn_classification_metrics#110
+ Score: 0.3721
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.17. Zero one loss
+
+>>> zero_one_loss(np.array([[0, 1], [1, 1]]), np.ones((2, 2)),  normalize=False)
+1.0
+```  
+Examples  
+* See Recursive feature elimination with cross-validation
+for an example of zero one loss usage to perform 
+
+
+Chunk ID: sklearn_recall_score#007
+ Score: 0.3547
+ Search Text: scikit-learn
+recall_score
+
+`PrecisionRecallDisplay.from_estimator`
+:   Plot precision-recall curve given an estimator and some data.  
+`PrecisionRecallDisplay.from_predictions`
+:   Plot precision-recall curve given binary class predictions.  
+Notes  
+When `true positive + false negative == 0`, recal
+
+
+Chunk ID: sklearn_f1_score#009
+ Score: 0.3326
+ Search Text: scikit-learn
+f1_score
+
+>>> # binary classification
+>>> y_true_empty = [0, 0, 0, 0, 0, 0]
+>>> y_pred_empty = [0, 0, 0, 0, 0, 0]
+>>> f1_score(y_true_empty, y_pred_empty)
+0.0...
+>>> f1_score(y_true_empty, y_pred_empty, zero_division=1.0)
+1.0...
+>>> f1_score(y_true_empty, y_pred_empty, zero_division=np.
+
+
+
+Query: 'UndefinedMetricWarning'
+==================================================
+Chunk ID: sklearn_precision_score#007
+ Score: 0.4054
+ Search Text: scikit-learn
+precision_score
+
+Notes  
+When `true positive + false positive == 0`, precision returns 0 and
+raises `UndefinedMetricWarning`. This behavior can be
+modified with `zero_division`.  
+Examples  
+```
+>>> import numpy as np
+>>> from sklearn.metrics import precision_score
+>>> y_true = [0, 1, 2
+
+
+Chunk ID: sklearn_classification_metrics#124
+ Score: 0.3691
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.19. Class likelihood ratios
+
+divergence is invalid, as \(LR_- > 1.0\) would indicate an increase in the odds of
+a sample belonging to the positive class after being classified as negative, as if the
+act of classifying caused the
+
+
+Chunk ID: sklearn_precision_score#006
+ Score: 0.3649
+ Search Text: scikit-learn
+precision_score
+
+:   Precision of the positive class in binary classification or weighted
+average of the precision of each class for the multiclass task.  
+See also  
+`precision_recall_fscore_support`
+:   Compute precision, recall, F-measure and support for each class.  
+`recall_score`
+
+
+
+Chunk ID: sklearn_recall_score#007
+ Score: 0.3630
+ Search Text: scikit-learn
+recall_score
+
+`PrecisionRecallDisplay.from_estimator`
+:   Plot precision-recall curve given an estimator and some data.  
+`PrecisionRecallDisplay.from_predictions`
+:   Plot precision-recall curve given binary class predictions.  
+Notes  
+When `true positive + false negative == 0`, recal
+
+
+Chunk ID: sklearn_f1_score#007
+ Score: 0.3093
+ Search Text: scikit-learn
+f1_score
+
+`jaccard_score`
+:   Compute the Jaccard similarity coefficient score.  
+`multilabel_confusion_matrix`
+:   Compute a confusion matrix for each class or sample.  
+Notes  
+When `true positive + false positive + false negative == 0` (i.e. a class
+is completely absent from both `y_
+
+
+
+Query: 'What is weighted precision?'
+==================================================
+Chunk ID: sklearn_classification_metrics#018
+ Score: 0.5219
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.4. Balanced accuracy score
+
+is the corresponding sample weight, then we adjust the sample weight to:  
+\[\hat{w}_i = \frac{w_i}{\sum_j{1(y_j = y_i) w_j}}\]  
+where \(1(x)\) is the indicator function.
+Given predicted \(\hat{y}_i\
+
+
+Chunk ID: sklearn_precision_recall_example#001
+ Score: 0.5145
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+
+# Precision-Recall  
+Example of Precision-Recall metric to evaluate classifier output quality.  
+Precision-Recall is a useful measure of success of prediction when the
+classes are very imbalanced. In information retrieval, precision is a
+measur
+
+
+Chunk ID: sklearn_precision_score#000
+ Score: 0.5111
+ Search Text: scikit-learn
+precision_score
+
+# precision_score  
+sklearn.metrics.precision_score(*y_true*, *y_pred*, *\**, *labels=None*, *pos_label=1*, *average='binary'*, *sample_weight=None*, *zero_division='warn'*)[source]
+:   Compute the precision.  
+The precision is the ratio `tp / (tp + fp)` where `tp` is t
+
+
+Chunk ID: sklearn_precision_recall_example#005
+ Score: 0.5103
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+
+in the threshold considerably reduces precision, with only a minor gain in
+recall.  
+**Average precision** (AP) summarizes such a plot as the weighted mean of
+precisions achieved at each threshold, with the increase in recall from the
+previous 
+
+
+Chunk ID: sklearn_average_precision_score#000
+ Score: 0.4982
+ Search Text: scikit-learn
+average_precision_score
+
+# average_precision_score  
+sklearn.metrics.average_precision_score(*y_true*, *y_score*, *\**, *average='macro'*, *pos_label=1*, *sample_weight=None*)[source]
+:   Compute average precision (AP) from prediction scores.  
+AP summarizes a precision-recall curve as 
+
+
+
+Query: 'How does lowering the classification threshold affect recall?'
+==================================================
+Chunk ID: sklearn_precision_recall_example#004
+ Score: 0.7440
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+
+new results may all be true positives, which will increase precision. If the
+previous threshold was about right or too low, further lowering the threshold
+will introduce false positives, decreasing precision.  
+Recall is defined as \(\frac{T_p}
+
+
+Chunk ID: sklearn_precision_recall_example#003
+ Score: 0.6600
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+
+accurate results (high precision), as well as returning a majority of all relevant
+results (high recall).  
+A system with high recall but low precision returns most of the relevant items, but
+the proportion of returned results that are incorrec
+
+
+Chunk ID: sklearn_classification_threshold_tuning#003
+ Score: 0.6046
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+
+Consider a scenario where a predictive model is being deployed to assist
+physicians in detecting tumors. In this setting, physicians will most likely be
+interested in identifying all patients with c
+
+
+Chunk ID: sklearn_precision_recall_curve#004
+ Score: 0.5677
+ Search Text: scikit-learn
+precision_recall_curve
+
+:   Decreasing recall values such that element i is the recall of
+predictions with score >= thresholds[i] and the last element is 0.  
+**thresholds**: ndarray of shape (n_thresholds,)
+:   Increasing thresholds on the decision function used to compute
+precision an
+
+
+Chunk ID: sklearn_precision_recall_example#001
+ Score: 0.5515
+ Search Text: scikit-learn
+precision_recall_example
+Precision-Recall
+
+# Precision-Recall  
+Example of Precision-Recall metric to evaluate classifier output quality.  
+Precision-Recall is a useful measure of success of prediction when the
+classes are very imbalanced. In information retrieval, precision is a
+measur
+
+
+
+Query: 'TunedThresholdClassifierCV cross-validation'
+==================================================
+Chunk ID: sklearn_classification_threshold_tuning#008
+ Score: 0.6694
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+3.3.1. Post-tuning the decision threshold
+3.3.1.2. Important notes regarding the internal cross-validation
+
+### 3.3.1.2. Important notes regarding the internal cross-validation  
+By default `TunedThr
+
+
+Chunk ID: sklearn_classification_threshold_tuning#004
+ Score: 0.6353
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+3.3.1. Post-tuning the decision threshold
+
+## 3.3.1. Post-tuning the decision threshold  
+One solution to address the problem stated in the introduction is to tune the decision
+threshold of the class
+
+
+Chunk ID: sklearn_classification_threshold_tuning#009
+ Score: 0.6160
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+3.3.1. Post-tuning the decision threshold
+3.3.1.2. Important notes regarding the internal cross-validation
+
+a float number for `cv` to limit to an internal single train-test split.  
+The option `cv="
+
+
+Chunk ID: sklearn_classification_threshold_tuning#007
+ Score: 0.5949
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+3.3.1. Post-tuning the decision threshold
+3.3.1.1. Options to tune the decision threshold
+
+>>> base_model = LogisticRegression()
+>>> model = TunedThresholdClassifierCV(base_model, scoring=scorer)
+>>>
+
+
+Chunk ID: sklearn_classification_threshold_tuning#011
+ Score: 0.5575
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+3.3.1. Post-tuning the decision threshold
+3.3.1.4. Manually setting the decision threshold
+
+### 3.3.1.4. Manually setting the decision threshold  
+The previous sections discussed strategies to find a
+
+
+
+Query: 'How reliable are the positive predictions?'
+==================================================
+Chunk ID: sklearn_classification_threshold_tuning#003
+ Score: 0.4147
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+
+Consider a scenario where a predictive model is being deployed to assist
+physicians in detecting tumors. In this setting, physicians will most likely be
+interested in identifying all patients with c
+
+
+Chunk ID: sklearn_classification_metrics#117
+ Score: 0.3790
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.18. Brier score loss
+
+Examples  
+* See Probability calibration of classifiers
+for an example of Brier score loss usage to perform probability
+calibration of classifiers.  
+References  
+[Brier1950]  
+G. Brier (1950).
+�Verificatio
+
+
+Chunk ID: sklearn_roc_auc_score#008
+ Score: 0.3767
+ Search Text: scikit-learn
+roc_auc_score
+
+will ensure that random guessing will yield a score of 0 in expectation, and it is
+upper bounded by 1. Note that there are differences between this Gini coefficient
+as used in machine learning and the one used in economics, see [6].  
+References  
+[1]  
+Wikipedia entry fo
+
+
+Chunk ID: sklearn_classification_metrics#043
+ Score: 0.3631
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.9. Precision, recall and F-measures
+3.4.4.9.1. Binary classification
+
+#### 3.4.4.9.1. Binary classification  
+In a binary classification task, the terms ��positive�� and ��negative�� refer
+to the classifier�s prediction, and the
+
+
+Chunk ID: sklearn_classification_metrics#042
+ Score: 0.3559
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.9. Precision, recall and F-measures
+
+NIPS 2015.  
+[Chen2024]  
+W. Chen, C. Miao, Z. Zhang, C.S. Fung, R. Wang, Y. Chen, Y. Qian, L. Cheng, K.Y. Yip, S.K
+Tsui, Q. Cao, Commonly used software tools produce conflicting and overly-o
+
+
+
+Query: 'How many actual positive cases were identified?'
+==================================================
+Chunk ID: sklearn_classification_metrics#026
+ Score: 0.3009
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.6. Confusion matrix
+
+>>> y_pred = [0, 1, 0, 1, 0, 1, 0, 1]
+>>> confusion_matrix(y_true, y_pred, normalize='all')
+array([[0.25 , 0.125],
+[0.25 , 0.375]])
+```  
+For binary problems, we can get counts of true negatives, false posit
+
+
+Chunk ID: sklearn_f1_score#001
+ Score: 0.2997
+ Search Text: scikit-learn
+f1_score
+
+Where \(\text{TP}\) is the number of true positives, \(\text{FN}\) is the
+number of false negatives, and \(\text{FP}\) is the number of false positives.
+F1 is by default
+calculated as 0.0 when there are no true positives, false negatives, or
+false positives.  
+Support beyond b
+
+
+Chunk ID: sklearn_precision_recall_curve#005
+ Score: 0.2882
+ Search Text: scikit-learn
+precision_recall_curve
+
+`roc_curve`
+:   Compute Receiver operating characteristic (ROC) curve.  
+`confusion_matrix_at_thresholds`
+:   For binary classification, compute true negative, false positive, false negative and true positive counts per threshold.  
+Examples  
+```
+>>> import nump
+
+
+Chunk ID: sklearn_classification_metrics#123
+ Score: 0.2691
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.19. Class likelihood ratios
+
+Mathematical divergences  
+The positive likelihood ratio (`LR+`) is undefined when \(fp=0\), meaning the
+classifier does not misclassify any negative labels as positives. This condition can
+either in
+
+
+Chunk ID: sklearn_confusion_matrix#005
+ Score: 0.2677
+ Search Text: scikit-learn
+confusion_matrix
+
+```  
+In the binary case, we can extract true positives, etc. as follows:  
+```
+>>> tn, fp, fn, tp = confusion_matrix([0, 1, 0, 1], [1, 1, 1, 0]).ravel().tolist()
+>>> (tn, fp, fn, tp)
+(0, 2, 1, 1)
+```
+
+
+
+Query: 'What happens if my classifier never predicts a positive sample?'
+==================================================
+Chunk ID: sklearn_classification_metrics#124
+ Score: 0.5654
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.19. Class likelihood ratios
+
+divergence is invalid, as \(LR_- > 1.0\) would indicate an increase in the odds of
+a sample belonging to the positive class after being classified as negative, as if the
+act of classifying caused the
+
+
+Chunk ID: sklearn_classification_metrics#123
+ Score: 0.5124
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.19. Class likelihood ratios
+
+Mathematical divergences  
+The positive likelihood ratio (`LR+`) is undefined when \(fp=0\), meaning the
+classifier does not misclassify any negative labels as positives. This condition can
+either in
+
+
+Chunk ID: sklearn_precision_recall_curve#001
+ Score: 0.4937
+ Search Text: scikit-learn
+precision_recall_curve
+
+that is negative.  
+The recall is the ratio `tp / (tp + fn)` where `tp` is the number of
+true positives and `fn` the number of false negatives. The recall is
+intuitively the ability of the classifier to find all the positive samples.  
+The last precision and reca
+
+
+Chunk ID: sklearn_classification_threshold_tuning#003
+ Score: 0.4855
+ Search Text: scikit-learn
+classification_threshold_tuning
+3.3. Tuning the decision threshold for class prediction
+
+Consider a scenario where a predictive model is being deployed to assist
+physicians in detecting tumors. In this setting, physicians will most likely be
+interested in identifying all patients with c
+
+
+Chunk ID: sklearn_classification_metrics#122
+ Score: 0.4652
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.19. Class likelihood ratios
+
+or equivalently  
+\[\text{probability} = \frac{\text{odds}}{1 + \text{odds}}.\]  
+On a given population, the pre-test probability is given by the prevalence. By
+converting odds to probabilities, the 
+
+
+
+Query: 'quantum entanglement'
+==================================================
+Chunk ID: sklearn_confusion_matrix#005
+ Score: 0.1273
+ Search Text: scikit-learn
+confusion_matrix
+
+```  
+In the binary case, we can extract true positives, etc. as follows:  
+```
+>>> tn, fp, fn, tp = confusion_matrix([0, 1, 0, 1], [1, 1, 1, 0]).ravel().tolist()
+>>> (tn, fp, fn, tp)
+(0, 2, 1, 1)
+```
+
+
+Chunk ID: sklearn_confusion_matrix#004
+ Score: 0.1254
+ Search Text: scikit-learn
+confusion_matrix
+
+[0, 0, 1],
+[1, 0, 2]])
+```  
+```
+>>> y_true = ["cat", "ant", "cat", "cat", "ant", "bird"]
+>>> y_pred = ["ant", "ant", "cat", "cat", "ant", "cat"]
+>>> confusion_matrix(y_true, y_pred, labels=["ant", "bird", "cat"])
+array([[2, 0, 0],
+[0, 0, 1],
+[1, 0, 2]])
+```  
+In the b
+
+
+Chunk ID: sklearn_classification_metrics#111
+ Score: 0.1198
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.18. Brier score loss
+
+### 3.4.4.18. Brier score loss  
+The `brier_score_loss` function computes the Brier score for binary and multiclass
+probabilistic predictions and is equivalent to the mean squared error.
+Quoting Wikipedia: 
+
+
+Chunk ID: sklearn_classification_metrics#114
+ Score: 0.1070
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.18. Brier score loss
+
+The `brier_score_loss` function computes the Brier score given the
+ground-truth labels and predicted probabilities, as returned by an estimator�s
+`predict_proba` method. The `scale_by_half` parameter contro
+
+
+Chunk ID: sklearn_classification_metrics#131
+ Score: 0.1065
+ Search Text: scikit-learn
+classification_metrics
+3.4.4. Classification metrics
+3.4.4.20. D� score for classification
+
+```
+>>> from sklearn.metrics import d2_brier_score
+>>> y_true = [1, 1, 2, 3]
+>>> y_pred = [
+...    [0.5, 0.25, 0.25],
+...    [0.5, 0.25, 0.25],
+...    [0.5, 0.25, 0.25],
+...    [0.5, 0.25, 0.25],
+
+
+
+Query: ''
+==================================================
+No matching Chunks found
