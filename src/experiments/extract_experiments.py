@@ -105,6 +105,130 @@ def build_experiment(
         }
     }
     
+
+def build_threshold_record(
+    experiment_id,
+    threshold,
+    tn,
+    fp,
+    fn,
+    tp,
+    filename,
+    cell_index
+):
+    return {
+        "experiment_id": experiment_id,
+        "evaluation_split": "validation",
+        "threshold": float(threshold),
+        "metrics": {
+            "precision": tp / (tp + fp) if tp + fp else 0.0,
+            "recall": tp / (tp + fn) if tp + fn else 0.0,
+            "f1": (
+                2 * tp / (2 * tp + fp + fn)
+                if 2 * tp + fp + fn else 0.0
+            ),
+            "accuracy": (tp + tn) / (tp + tn + fp + fn)
+        },
+        "confusion_matrix": {
+            "tn": tn,
+            "fp": fp,
+            "fn": fn,
+            "tp": tp
+        },
+        "provenance": {
+            "notebook": filename,
+            "cell_index": cell_index
+        }
+    }
+
+
+def extract_printed_thresholds(
+    notebook,
+    filename,
+    cell_index,
+    experiment_id
+):
+    text = get_cell_output(notebook, cell_index)
+
+    pattern = (
+        r"Threshold:\s*([\d.]+)"
+        r".*?TP:\s*(\d+)"
+        r".*?FP:\s*(\d+)"
+        r".*?FN:\s*(\d+)"
+        r".*?TN:\s*(\d+)"
+    )
+
+    matches = re.findall(pattern, text, re.DOTALL)
+
+    if not matches:
+        raise ValueError(
+            f"No threshold results found for {experiment_id}"
+        )
+
+    records = []
+
+    for threshold, tp, fp, fn, tn in matches:
+        records.append(
+            build_threshold_record(
+                experiment_id,
+                float(threshold),
+                int(tn),
+                int(fp),
+                int(fn),
+                int(tp),
+                filename,
+                cell_index
+            )
+        )
+
+    return records
+
+
+def extract_table_thresholds(
+    notebook,
+    filename,
+    cell_index,
+    experiment_id,
+    total_samples
+):
+    text = get_cell_output(notebook, cell_index)
+
+    records = []
+
+    for line in text.splitlines():
+        parts = line.split()
+
+        if len(parts) != 8 or not parts[0].isdigit():
+            continue
+
+        threshold = float(parts[1])
+
+        tp = int(parts[5])
+        fp = int(parts[6])
+        fn = int(parts[7])
+
+        tn = total_samples - tp - fp - fn
+
+        records.append(
+            build_threshold_record(
+                experiment_id,
+                threshold,
+                tn,
+                fp,
+                fn,
+                tp,
+                filename,
+                cell_index
+            )
+        )
+
+    if not records:
+        raise ValueError(
+            f"No threshold results found for {experiment_id}"
+        )
+
+    return records
+
     
     
 def main():
@@ -164,6 +288,54 @@ def main():
 
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(experiments, file, indent=4)
+    
+    threshold_results = []
+
+    threshold_results.extend(
+        extract_printed_thresholds(
+            logistic,
+            logistic_file,
+            34,
+            "lr_baseline"
+        )
+    )
+
+    threshold_results.extend(
+        extract_printed_thresholds(
+            xgboost,
+            xgboost_file,
+            15,
+            "xgb_baseline"
+        )
+    )
+
+    weighted_experiment = next(
+        exp for exp in experiments
+        if exp["experiment_id"] == "xgb_weight_100"
+    )
+
+    total_samples = sum(
+        weighted_experiment["confusion_matrix"].values()
+    )
+
+    threshold_results.extend(
+        extract_table_thresholds(
+            xgboost,
+            xgboost_file,
+            24,
+            "xgb_weight_100",
+            total_samples
+        )
+    )
+
+    threshold_path = OUTPUT_DIR / "threshold_results.json"
+
+    with threshold_path.open("w", encoding="utf-8") as file:
+        json.dump(threshold_results, file, indent=4)
+
+    print(
+        f"Extracted {len(threshold_results)} threshold records"
+    )
 
     print(f"Extracted {len(experiments)} experiments")
     
