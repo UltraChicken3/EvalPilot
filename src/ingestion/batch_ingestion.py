@@ -1,4 +1,4 @@
-from extract_data import extract_document
+from src.ingestion.extract_data import extract_document
 import json
 from pathlib import Path
 

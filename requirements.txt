@@ -5,18 +5,14 @@ beautifulsoup4==4.15.0
 markdownify==1.2.4
 
 # Document processing
+transformers==5.27.1
 langchain-text-splitters==1.2.0
 
 # Information retrieval
-rank-bm25==0.2.2
 sentence-transformers==6.3.0
-transformers==5.27.1
 faiss-cpu==1.16.1
+rank-bm25==0.2.2
 numpy==2.5.5
-
-# ML and embedding model execution
-torch==2.16.0
-scikit-learn==1.10.0
 
 # LLM integration
 python-dotenv==1.2.5
