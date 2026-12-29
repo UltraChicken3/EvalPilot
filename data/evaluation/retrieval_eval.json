@@ -1,0 +1,304 @@
+[
+  {
+    "query_id": "RET-001",
+    "query": "What does precision_score calculate?",
+    "category": "exact_identifier",
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#002"
+    ],
+    "expected_answer": "Precision is TP/(TP+FP), the fraction of positive predictions that are correct.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-002",
+    "query": "What does zero_division do?",
+    "category": "exact_identifier",
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#005",
+      "sklearn_recall_score#005",
+      "sklearn_f1_score#006"
+    ],
+    "expected_answer": "Controls the result when a metric is undefined: warn returns zero and warns; zero, one or NaN can be selected; NaN is excluded from averages.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-003",
+    "query": "What causes UndefinedMetricWarning?",
+    "category": "exact_identifier",
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#007",
+      "sklearn_f1_score#007",
+      "sklearn_classification_metrics#124",
+      "sklearn_classification_metrics#125"
+    ],
+    "expected_answer": "Undefined metric conditions, such as no predicted positives for precision or no actual positives for recall, trigger the warning under default settings.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-004",
+    "query": "What is TunedThresholdClassifierCV?",
+    "category": "exact_identifier",
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_threshold_tuning#008"
+    ],
+    "expected_answer": "Tunes a trained classifier decision threshold using cross-validation to maximize a chosen metric.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-005",
+    "query": "What does average_precision_score calculate?",
+    "category": "exact_identifier",
+    "relevant_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#005"
+    ],
+    "expected_answer": "Average precision summarizes the precision-recall curve by weighting precision by increments in recall.",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-006",
+    "query": "What is weighted precision?",
+    "category": "conceptual",
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#056"
+    ],
+    "expected_answer": "Average per-class precision weighted by true class support.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-007",
+    "query": "What is macro averaging?",
+    "category": "conceptual",
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_recall_score#004",
+      "sklearn_f1_score#004",
+      "sklearn_f1_score#005",
+      "sklearn_average_precision_score#002",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#055"
+    ],
+    "expected_answer": "Unweighted mean of per-class metrics, giving each class equal weight.",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-008",
+    "query": "How is F1 calculated?",
+    "category": "conceptual",
+    "relevant_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#045"
+    ],
+    "expected_answer": "F1 is the harmonic mean of precision and recall, equivalently 2TP/(2TP+FP+FN).",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-009",
+    "query": "What does ROC-AUC measure?",
+    "category": "conceptual",
+    "relevant_chunk_ids": [
+      "sklearn_roc_auc_score#000",
+      "sklearn_roc_auc_score#007",
+      "sklearn_classification_metrics#088",
+      "sklearn_classification_metrics#090"
+    ],
+    "expected_answer": "Area under the ROC curve, summarizing discrimination across thresholds rather than performance at one cutoff.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-010",
+    "query": "What is a confusion matrix?",
+    "category": "conceptual",
+    "relevant_chunk_ids": [
+      "sklearn_confusion_matrix#000",
+      "sklearn_confusion_matrix#002",
+      "sklearn_classification_metrics#024"
+    ],
+    "expected_answer": "Counts actual versus predicted labels, with actual classes in rows and predicted classes in columns.",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-011",
+    "query": "How reliable are the positive predictions?",
+    "category": "semantic",
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#002",
+      "sklearn_precision_recall_example#003"
+    ],
+    "expected_answer": "Precision measures the proportion of positive predictions that are correct.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-012",
+    "query": "What fraction of actual positive cases were identified?",
+    "category": "semantic",
+    "relevant_chunk_ids": [
+      "sklearn_recall_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#002",
+      "sklearn_precision_recall_example#004",
+      "sklearn_precision_recall_example#001"
+    ],
+    "expected_answer": "Recall is TP/(TP+FN).",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-013",
+    "query": "What happens if my classifier never predicts a positive sample?",
+    "category": "semantic",
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#123",
+      "sklearn_precision_recall_example#002"
+    ],
+    "expected_answer": "TP and FP are zero; precision is undefined (defaults to zero with warning); recall is zero if actual positives exist.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-014",
+    "query": "How can I prioritize detecting more positive cases?",
+    "category": "semantic",
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_precision_recall_example#004"
+    ],
+    "expected_answer": "Lower the decision threshold or tune it for recall, accepting a possible precision trade-off.",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-015",
+    "query": "How can I combine precision and recall into one metric?",
+    "category": "semantic",
+    "relevant_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#045"
+    ],
+    "expected_answer": "Use F1, the harmonic mean, or F-beta for unequal weighting.",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-016",
+    "query": "How does lowering the classification threshold affect recall?",
+    "category": "complex",
+    "relevant_chunk_ids": [
+      "sklearn_precision_recall_example#004",
+      "sklearn_classification_threshold_tuning#003"
+    ],
+    "expected_answer": "For fixed scores, recall can increase or stay unchanged; precision may fall.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-017",
+    "query": "Why should threshold tuning not use the training data?",
+    "category": "complex",
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#009"
+    ],
+    "expected_answer": "Using training data again risks overfitting; use separate validation data or internal cross-validation.",
+    "answerable": true,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-018",
+    "query": "What is the difference between micro and macro averaging?",
+    "category": "complex",
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_recall_score#004",
+      "sklearn_f1_score#004",
+      "sklearn_average_precision_score#002",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#009"
+    ],
+    "expected_answer": "Micro pools counts globally; macro averages per-class metrics equally.",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-019",
+    "query": "How does average precision summarize the precision-recall curve?",
+    "category": "complex",
+    "relevant_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#005"
+    ],
+    "expected_answer": "AP sums precision weighted by increments in recall; it is not trapezoidal interpolation.",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-020",
+    "query": "How can I manually set a classifier decision threshold?",
+    "category": "complex",
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#011",
+      "sklearn_classification_threshold_tuning#001"
+    ],
+    "expected_answer": "Use FixedThresholdClassifier, optionally with FrozenEstimator to avoid refitting, or threshold scores directly.",
+    "answerable": true,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-021",
+    "query": "Explain quantum entanglement.",
+    "category": "out_of_domain",
+    "relevant_chunk_ids": [],
+    "expected_answer": "Insufficient evidence in the classification documentation corpus.",
+    "answerable": false,
+    "development_query": true
+  },
+  {
+    "query_id": "RET-022",
+    "query": "How does backpropagation work in convolutional networks?",
+    "category": "out_of_domain",
+    "relevant_chunk_ids": [],
+    "expected_answer": "Insufficient evidence in the classification documentation corpus.",
+    "answerable": false,
+    "development_query": false
+  },
+  {
+    "query_id": "RET-023",
+    "query": "Explain database transaction isolation levels.",
+    "category": "out_of_domain",
+    "relevant_chunk_ids": [],
+    "expected_answer": "Insufficient evidence in the classification documentation corpus.",
+    "answerable": false,
+    "development_query": false
+  }
+]

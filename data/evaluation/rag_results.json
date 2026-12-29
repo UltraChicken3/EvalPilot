@@ -1,0 +1,1756 @@
+[
+    {
+        "query_id": "RET-002",
+        "query": "What does zero_division do?",
+        "category": "exact_identifier",
+        "relevant_chunk_ids": [
+            "sklearn_precision_score#005",
+            "sklearn_recall_score#005",
+            "sklearn_f1_score#006"
+        ],
+        "expected_answer": "Controls the result when a metric is undefined: warn returns zero and warns; zero, one or NaN can be selected; NaN is excluded from averages.",
+        "answerable": true,
+        "development_query": true,
+        "generated_answer": "Based on the provided evidence, the `zero_division` parameter (which defaults to `\"warn\"`) is used to control the returned value when there is a zero division (such as when `true positive + false positive == 0` for precision) [Source 4, Source 5]. \n\nDepending on how it is configured, its behavior includes:\n* **`0.0` or `1.0`**: Returns the specified float value when a division by zero occurs [Source 1, Source 5].\n* **`np.nan`**: Returns `nan` when a division by zero occurs [Source 1, Source 5].\n* **`\"warn\"`**: Triggers a warning (default behavior) [Source 5].",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_f1_score#009",
+                "doc_id": "sklearn_f1_score",
+                "chunk_index": 9,
+                "title": "f1_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "f1_score"
+                },
+                "text": ">>> # binary classification\n>>> y_true_empty = [0, 0, 0, 0, 0, 0]\n>>> y_pred_empty = [0, 0, 0, 0, 0, 0]\n>>> f1_score(y_true_empty, y_pred_empty)\n0.0...\n>>> f1_score(y_true_empty, y_pred_empty, zero_division=1.0)\n1.0...\n>>> f1_score(y_true_empty, y_pred_empty, zero_division=np.nan)\nnan...\n```  \n```\n>>> # multilabel classification\n>>> y_true = [[0, 0, 0], [1, 1, 1], [0, 1, 1]]",
+                "search_text": "scikit-learn\nf1_score\n\n>>> # binary classification\n>>> y_true_empty = [0, 0, 0, 0, 0, 0]\n>>> y_pred_empty = [0, 0, 0, 0, 0, 0]\n>>> f1_score(y_true_empty, y_pred_empty)\n0.0...\n>>> f1_score(y_true_empty, y_pred_empty, zero_division=1.0)\n1.0...\n>>> f1_score(y_true_empty, y_pred_empty, zero_division=np.nan)\nnan...\n```  \n```\n>>> # multilabel classification\n>>> y_true = [[0, 0, 0], [1, 1, 1], [0, 1, 1]]",
+                "token_count": 189,
+                "search_token_count": 198,
+                "score": 0.030158730158730156,
+                "rank": 1,
+                "bm25_score": 4.726508155259413,
+                "bm25_rank": 3,
+                "dense_score": 0.3440849184989929,
+                "dense_rank": 10
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_classification_metrics#035",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 35,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.8. Hamming loss"
+                },
+                "text": "Zero one loss function. However, while zero-one loss penalizes\nprediction sets that do not strictly match true sets, the Hamming loss\npenalizes individual labels. Thus the Hamming loss, upper bounded by the zero-one\nloss, is always between zero and one, inclusive; and predicting a proper subset\nor superset of the true labels will give a Hamming loss between\nzero and one, exclusive.",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.8. Hamming loss\n\nZero one loss function. However, while zero-one loss penalizes\nprediction sets that do not strictly match true sets, the Hamming loss\npenalizes individual labels. Thus the Hamming loss, upper bounded by the zero-one\nloss, is always between zero and one, inclusive; and predicting a proper subset\nor superset of the true labels will give a Hamming loss between\nzero and one, exclusive.",
+                "token_count": 82,
+                "search_token_count": 112,
+                "score": 0.02964426877470356,
+                "rank": 2,
+                "bm25_score": 3.9548854378552085,
+                "bm25_rank": 6,
+                "dense_score": 0.35118165612220764,
+                "dense_rank": 9
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_precision_recall_example#015",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 15,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall",
+                    "h2": "In binary classification settings",
+                    "h3": "Dataset and model"
+                },
+                "text": "StandardScaler?Documentation for StandardScaler  \nParameters  \n|  |  |  |\n| --- | --- | --- |\n|  | copy copy: bool, default=True  If False, try to avoid a copy and do inplace scaling instead. This is not guaranteed to always work inplace; e.g. if the data is not a NumPy array or scipy.sparse CSR matrix, a copy may still be returned. | True |\n|  | with_mean with_mean: bool, default=True  If True, center the data before scaling. This does not work (and will raise an exception) when attempted on sparse matrices, because centering them entails building a dense matrix which in common use cases is likely to be too large to fit in memory. | True |",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\nIn binary classification settings\nDataset and model\n\nStandardScaler?Documentation for StandardScaler  \nParameters  \n|  |  |  |\n| --- | --- | --- |\n|  | copy copy: bool, default=True  If False, try to avoid a copy and do inplace scaling instead. This is not guaranteed to always work inplace; e.g. if the data is not a NumPy array or scipy.sparse CSR matrix, a copy may still be returned. | True |\n|  | with_mean with_mean: bool, default=True  If True, center the data before scaling. This does not work (and will raise an exception) when attempted on sparse matrices, because centering them entails building a dense matrix which in common use cases is likely to be too large to fit in memory. | True |",
+                "token_count": 168,
+                "search_token_count": 190,
+                "score": 0.01639344262295082,
+                "rank": 3,
+                "bm25_score": 5.902821945430762,
+                "bm25_rank": 1,
+                "dense_score": null,
+                "dense_rank": null
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_precision_score#007",
+                "doc_id": "sklearn_precision_score",
+                "chunk_index": 7,
+                "title": "precision_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "precision_score"
+                },
+                "text": "Notes  \nWhen `true positive + false positive == 0`, precision returns 0 and\nraises `UndefinedMetricWarning`. This behavior can be\nmodified with `zero_division`.  \nExamples  \n```\n>>> import numpy as np\n>>> from sklearn.metrics import precision_score\n>>> y_true = [0, 1, 2, 0, 1, 2]\n>>> y_pred = [0, 2, 1, 0, 0, 1]\n>>> precision_score(y_true, y_pred, average='macro')\n0.22\n>>> precision_score(y_true, y_pred, average='micro')\n0.33\n>>> precision_score(y_true, y_pred, average='weighted')\n0.22",
+                "search_text": "scikit-learn\nprecision_score\n\nNotes  \nWhen `true positive + false positive == 0`, precision returns 0 and\nraises `UndefinedMetricWarning`. This behavior can be\nmodified with `zero_division`.  \nExamples  \n```\n>>> import numpy as np\n>>> from sklearn.metrics import precision_score\n>>> y_true = [0, 1, 2, 0, 1, 2]\n>>> y_pred = [0, 2, 1, 0, 0, 1]\n>>> precision_score(y_true, y_pred, average='macro')\n0.22\n>>> precision_score(y_true, y_pred, average='micro')\n0.33\n>>> precision_score(y_true, y_pred, average='weighted')\n0.22",
+                "token_count": 181,
+                "search_token_count": 190,
+                "score": 0.01639344262295082,
+                "rank": 4,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.4661772847175598,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_f1_score#005",
+                "doc_id": "sklearn_f1_score",
+                "chunk_index": 5,
+                "title": "f1_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "f1_score"
+                },
+                "text": ":   Calculate metrics for each label, and find their unweighted\nmean. This does not take label imbalance into account.  \n`'weighted'`:\n:   Calculate metrics for each label, and find their average weighted\nby support (the number of true instances for each label). This\nalters ‘macro’ to account for label imbalance; it can result in an\nF-score that is not between precision and recall.  \n`'samples'`:\n:   Calculate metrics for each instance, and find their average (only\nmeaningful for multilabel classification where this differs from\n`accuracy_score`).  \n**sample_weight**: array-like of shape (n_samples,), default=None\n:   Sample weights.  \n**zero_division**: {“warn”, 0.0, 1.0, np.nan}, default=”warn”",
+                "search_text": "scikit-learn\nf1_score\n\n:   Calculate metrics for each label, and find their unweighted\nmean. This does not take label imbalance into account.  \n`'weighted'`:\n:   Calculate metrics for each label, and find their average weighted\nby support (the number of true instances for each label). This\nalters ‘macro’ to account for label imbalance; it can result in an\nF-score that is not between precision and recall.  \n`'samples'`:\n:   Calculate metrics for each instance, and find their average (only\nmeaningful for multilabel classification where this differs from\n`accuracy_score`).  \n**sample_weight**: array-like of shape (n_samples,), default=None\n:   Sample weights.  \n**zero_division**: {“warn”, 0.0, 1.0, np.nan}, default=”warn”",
+                "token_count": 182,
+                "search_token_count": 191,
+                "score": 0.016129032258064516,
+                "rank": 5,
+                "bm25_score": 5.3787650684850865,
+                "bm25_rank": 2,
+                "dense_score": null,
+                "dense_rank": null
+            }
+        ],
+        "retrieval_hit": false,
+        "citation_validation": {
+            "cited_source_ids": [
+                1,
+                4,
+                5
+            ],
+            "valid_source_ids": [
+                1,
+                4,
+                5
+            ],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": 1.0,
+        "citation_present": true,
+        "latency": {
+            "retrieval_seconds": 0.030138299975078553,
+            "generation_seconds": 1.9260283999610692,
+            "total_seconds": 1.9569205999723636
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-006",
+        "query": "What is weighted precision?",
+        "category": "conceptual",
+        "relevant_chunk_ids": [
+            "sklearn_precision_score#004",
+            "sklearn_classification_metrics#008",
+            "sklearn_classification_metrics#056"
+        ],
+        "expected_answer": "Average per-class precision weighted by true class support.",
+        "answerable": true,
+        "development_query": true,
+        "generated_answer": "Based on the provided evidence, the available documentation does not contain a specific definition for \"weighted precision.\" However, the evidence does describe a `'weighted'` average method used for calculating metrics (such as F-scores or precision/recall-based metrics):\n\n* **`'weighted'`**: Calculates metrics for each label and finds their average weighted by support (the number of true instances for each label), which accounts for label imbalance [Source 3].",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_classification_metrics#044",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 44,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.9. Precision, recall and F-measures",
+                    "h4": "3.4.4.9.1. Binary classification"
+                },
+                "text": "In this context, we can define the notions of precision and recall:  \n\\[\\text{precision} = \\frac{\\text{tp}}{\\text{tp} + \\text{fp}},\\]  \n\\[\\text{recall} = \\frac{\\text{tp}}{\\text{tp} + \\text{fn}},\\]  \n(Sometimes recall is also called ‘’sensitivity’’)  \nF-measure is the weighted harmonic mean of precision and recall, with precision’s\ncontribution to the mean weighted by some parameter \\(\\beta\\):  \n\\[F_\\beta = (1 + \\beta^2) \\frac{\\text{precision} \\times \\text{recall}}{\\beta^2 \\text{precision} + \\text{recall}}\\]",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.9. Precision, recall and F-measures\n3.4.4.9.1. Binary classification\n\nIn this context, we can define the notions of precision and recall:  \n\\[\\text{precision} = \\frac{\\text{tp}}{\\text{tp} + \\text{fp}},\\]  \n\\[\\text{recall} = \\frac{\\text{tp}}{\\text{tp} + \\text{fn}},\\]  \n(Sometimes recall is also called ‘’sensitivity’’)  \nF-measure is the weighted harmonic mean of precision and recall, with precision’s\ncontribution to the mean weighted by some parameter \\(\\beta\\):  \n\\[F_\\beta = (1 + \\beta^2) \\frac{\\text{precision} \\times \\text{recall}}{\\beta^2 \\text{precision} + \\text{recall}}\\]",
+                "token_count": 183,
+                "search_token_count": 229,
+                "score": 0.031054405392392875,
+                "rank": 1,
+                "bm25_score": 4.97949856388918,
+                "bm25_rank": 2,
+                "dense_score": 0.48454904556274414,
+                "dense_rank": 7
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_average_precision_score#000",
+                "doc_id": "sklearn_average_precision_score",
+                "chunk_index": 0,
+                "title": "average_precision_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "average_precision_score"
+                },
+                "text": "# average_precision_score  \nsklearn.metrics.average_precision_score(*y_true*, *y_score*, *\\**, *average='macro'*, *pos_label=1*, *sample_weight=None*)[source]\n:   Compute average precision (AP) from prediction scores.  \nAP summarizes a precision-recall curve as the weighted mean of precisions\nachieved at each threshold, with the increase in recall from the previous\nthreshold used as the weight:  \n\\[\\text{AP} = \\sum_n (R_n - R_{n-1}) P_n\\]  \nwhere \\(P_n\\) and \\(R_n\\) are the precision and recall at the nth\nthreshold [1]. This implementation is not interpolated and is different\nfrom computing the area under the precision-recall curve with the",
+                "search_text": "scikit-learn\naverage_precision_score\n\n# average_precision_score  \nsklearn.metrics.average_precision_score(*y_true*, *y_score*, *\\**, *average='macro'*, *pos_label=1*, *sample_weight=None*)[source]\n:   Compute average precision (AP) from prediction scores.  \nAP summarizes a precision-recall curve as the weighted mean of precisions\nachieved at each threshold, with the increase in recall from the previous\nthreshold used as the weight:  \n\\[\\text{AP} = \\sum_n (R_n - R_{n-1}) P_n\\]  \nwhere \\(P_n\\) and \\(R_n\\) are the precision and recall at the nth\nthreshold [1]. This implementation is not interpolated and is different\nfrom computing the area under the precision-recall curve with the",
+                "token_count": 192,
+                "search_token_count": 203,
+                "score": 0.030536130536130537,
+                "rank": 2,
+                "bm25_score": 4.17704041642367,
+                "bm25_rank": 6,
+                "dense_score": 0.4981785714626312,
+                "dense_rank": 5
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_precision_score#004",
+                "doc_id": "sklearn_precision_score",
+                "chunk_index": 4,
+                "title": "precision_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "precision_score"
+                },
+                "text": "`'binary'`:\n:   Only report results for the class specified by `pos_label`.\nThis is applicable only if targets (`y_{true,pred}`) are binary.  \n`'micro'`:\n:   Calculate metrics globally by counting the total true positives,\nfalse negatives and false positives.  \n`'macro'`:\n:   Calculate metrics for each label, and find their unweighted\nmean. This does not take label imbalance into account.  \n`'weighted'`:\n:   Calculate metrics for each label, and find their average weighted\nby support (the number of true instances for each label). This\nalters ‘macro’ to account for label imbalance; it can result in an\nF-score that is not between precision and recall.  \n`'samples'`:\n:   Calculate metrics for each instance, and find their average (only\nmeaningful for multilabel classification where this differs from\n`accuracy_score`).",
+                "search_text": "scikit-learn\nprecision_score\n\n`'binary'`:\n:   Only report results for the class specified by `pos_label`.\nThis is applicable only if targets (`y_{true,pred}`) are binary.  \n`'micro'`:\n:   Calculate metrics globally by counting the total true positives,\nfalse negatives and false positives.  \n`'macro'`:\n:   Calculate metrics for each label, and find their unweighted\nmean. This does not take label imbalance into account.  \n`'weighted'`:\n:   Calculate metrics for each label, and find their average weighted\nby support (the number of true instances for each label). This\nalters ‘macro’ to account for label imbalance; it can result in an\nF-score that is not between precision and recall.  \n`'samples'`:\n:   Calculate metrics for each instance, and find their average (only\nmeaningful for multilabel classification where this differs from\n`accuracy_score`).",
+                "token_count": 200,
+                "search_token_count": 209,
+                "score": 0.02967032967032967,
+                "rank": 3,
+                "bm25_score": 4.251348039270368,
+                "bm25_rank": 5,
+                "dense_score": 0.4770738482475281,
+                "dense_rank": 10
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_classification_metrics#036",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 36,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.9. Precision, recall and F-measures"
+                },
+                "text": "### 3.4.4.9. Precision, recall and F-measures  \nIntuitively, precision is the ability\nof the classifier not to label as positive a sample that is negative, and\nrecall is the\nability of the classifier to find all the positive samples.  \nThe F-measure\n(\\(F_\\beta\\) and \\(F_1\\) measures) can be interpreted as a weighted\nharmonic mean of the precision and recall. A\n\\(F_\\beta\\) measure reaches its best value at 1 and its worst score at 0.\nWith \\(\\beta = 1\\), \\(F_\\beta\\) and\n\\(F_1\\) are equivalent, and the recall and the precision are equally important.  \nThe `precision_recall_curve` computes a precision-recall curve\nfrom the ground truth label and a score given by the classifier\nby varying a decision threshold.",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.9. Precision, recall and F-measures\n\n### 3.4.4.9. Precision, recall and F-measures  \nIntuitively, precision is the ability\nof the classifier not to label as positive a sample that is negative, and\nrecall is the\nability of the classifier to find all the positive samples.  \nThe F-measure\n(\\(F_\\beta\\) and \\(F_1\\) measures) can be interpreted as a weighted\nharmonic mean of the precision and recall. A\n\\(F_\\beta\\) measure reaches its best value at 1 and its worst score at 0.\nWith \\(\\beta = 1\\), \\(F_\\beta\\) and\n\\(F_1\\) are equivalent, and the recall and the precision are equally important.  \nThe `precision_recall_curve` computes a precision-recall curve\nfrom the ground truth label and a score given by the classifier\nby varying a decision threshold.",
+                "token_count": 189,
+                "search_token_count": 223,
+                "score": 0.02877846790890269,
+                "rank": 4,
+                "bm25_score": 3.9289528612087605,
+                "bm25_rank": 10,
+                "dense_score": 0.48019227385520935,
+                "dense_rank": 9
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_classification_threshold_tuning#000",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 0,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction"
+                },
+                "text": "# 3.3. Tuning the decision threshold for class prediction  \nClassification is best divided into two parts:  \n* the statistical problem of learning a model to predict, ideally, class probabilities;\n* the decision problem to take concrete action based on those probability predictions.  \nLet’s take a straightforward example related to weather forecasting: the first point is\nrelated to answering “what is the chance that it will rain tomorrow?” while the second\npoint is related to answering “should I take an umbrella tomorrow?”.  \nWhen it comes to the scikit-learn API, the first point is addressed by providing scores\nusing predict_proba or decision_function. The former returns conditional\nprobability estimates \\(P(y|X)\\) for each class, while the latter returns a decision\nscore for each class.  \nThe decision corresponding to the labels is obtained with predict. In binary\nclassification, a decision rule or action is then defined by thresholding the scores,",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n\n# 3.3. Tuning the decision threshold for class prediction  \nClassification is best divided into two parts:  \n* the statistical problem of learning a model to predict, ideally, class probabilities;\n* the decision problem to take concrete action based on those probability predictions.  \nLet’s take a straightforward example related to weather forecasting: the first point is\nrelated to answering “what is the chance that it will rain tomorrow?” while the second\npoint is related to answering “should I take an umbrella tomorrow?”.  \nWhen it comes to the scikit-learn API, the first point is addressed by providing scores\nusing predict_proba or decision_function. The former returns conditional\nprobability estimates \\(P(y|X)\\) for each class, while the latter returns a decision\nscore for each class.  \nThe decision corresponding to the labels is obtained with predict. In binary\nclassification, a decision rule or action is then defined by thresholding the scores,",
+                "token_count": 191,
+                "search_token_count": 213,
+                "score": 0.01639344262295082,
+                "rank": 5,
+                "bm25_score": 5.958362875987374,
+                "bm25_rank": 1,
+                "dense_score": null,
+                "dense_rank": null
+            }
+        ],
+        "retrieval_hit": true,
+        "citation_validation": {
+            "cited_source_ids": [
+                3
+            ],
+            "valid_source_ids": [
+                3
+            ],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": 1.0,
+        "citation_present": true,
+        "latency": {
+            "retrieval_seconds": 0.02215160004561767,
+            "generation_seconds": 1.3340286000166088,
+            "total_seconds": 1.356400599994231
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-008",
+        "query": "How is F1 calculated?",
+        "category": "conceptual",
+        "relevant_chunk_ids": [
+            "sklearn_f1_score#000",
+            "sklearn_classification_metrics#044",
+            "sklearn_classification_metrics#045"
+        ],
+        "expected_answer": "F1 is the harmonic mean of precision and recall, equivalently 2TP/(2TP+FP+FN).",
+        "answerable": true,
+        "development_query": false,
+        "generated_answer": "The F1 score, also known as the balanced F-score or F-measure [Source 2], is calculated as the harmonic mean of precision and recall, where precision and recall contribute equally [Source 2]. \n\nThe formula for the F1 score is:\n$$\\text{F1} = \\frac{2 * \\text{TP}}{2 * \\text{TP} + \\text{FP} + \\text{FN}}$$\nWhere:\n- $\\text{TP}$ is the number of true positives [Source 1, Source 2].\n- $\\text{FP}$ is the number of false positives [Source 1, Source 2].\n- $\\text{FN}$ is the number of false negatives [Source 1, Source 2].\n\nBy default, the F1 score is calculated as 0.0 when there are no true positives, false negatives, or false positives [Source 1].",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_f1_score#001",
+                "doc_id": "sklearn_f1_score",
+                "chunk_index": 1,
+                "title": "f1_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "f1_score"
+                },
+                "text": "Where \\(\\text{TP}\\) is the number of true positives, \\(\\text{FN}\\) is the\nnumber of false negatives, and \\(\\text{FP}\\) is the number of false positives.\nF1 is by default\ncalculated as 0.0 when there are no true positives, false negatives, or\nfalse positives.  \nSupport beyond binary targets is achieved by treating multiclass\nand multilabel data as a collection of binary problems, one for each\nlabel. For the binary case, setting `average='binary'` will return\nF1 score for `pos_label`. If `average` is not `'binary'`, `pos_label` is ignored\nand F1 score for both classes are computed, then averaged or both returned (when\n`average=None`). Similarly, for multiclass and multilabel targets,",
+                "search_text": "scikit-learn\nf1_score\n\nWhere \\(\\text{TP}\\) is the number of true positives, \\(\\text{FN}\\) is the\nnumber of false negatives, and \\(\\text{FP}\\) is the number of false positives.\nF1 is by default\ncalculated as 0.0 when there are no true positives, false negatives, or\nfalse positives.  \nSupport beyond binary targets is achieved by treating multiclass\nand multilabel data as a collection of binary problems, one for each\nlabel. For the binary case, setting `average='binary'` will return\nF1 score for `pos_label`. If `average` is not `'binary'`, `pos_label` is ignored\nand F1 score for both classes are computed, then averaged or both returned (when\n`average=None`). Similarly, for multiclass and multilabel targets,",
+                "token_count": 188,
+                "search_token_count": 197,
+                "score": 0.03252247488101534,
+                "rank": 1,
+                "bm25_score": 9.884428342710557,
+                "bm25_rank": 1,
+                "dense_score": 0.5467441082000732,
+                "dense_rank": 2
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_f1_score#000",
+                "doc_id": "sklearn_f1_score",
+                "chunk_index": 0,
+                "title": "f1_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "f1_score"
+                },
+                "text": "# f1_score  \nsklearn.metrics.f1_score(*y_true*, *y_pred*, *\\**, *labels=None*, *pos_label=1*, *average='binary'*, *sample_weight=None*, *zero_division='warn'*)[source]\n:   Compute the F1 score, also known as balanced F-score or F-measure.  \nThe F1 score can be interpreted as a harmonic mean of the precision and\nrecall, where an F1 score reaches its best value at 1 and worst score at 0.\nThe relative contribution of precision and recall to the F1 score are\nequal. The formula for the F1 score is:  \n\\[\\text{F1} = \\frac{2 \\* \\text{TP}}{2 \\* \\text{TP} + \\text{FP} + \\text{FN}}\\]",
+                "search_text": "scikit-learn\nf1_score\n\n# f1_score  \nsklearn.metrics.f1_score(*y_true*, *y_pred*, *\\**, *labels=None*, *pos_label=1*, *average='binary'*, *sample_weight=None*, *zero_division='warn'*)[source]\n:   Compute the F1 score, also known as balanced F-score or F-measure.  \nThe F1 score can be interpreted as a harmonic mean of the precision and\nrecall, where an F1 score reaches its best value at 1 and worst score at 0.\nThe relative contribution of precision and recall to the F1 score are\nequal. The formula for the F1 score is:  \n\\[\\text{F1} = \\frac{2 \\* \\text{TP}}{2 \\* \\text{TP} + \\text{FP} + \\text{FN}}\\]",
+                "token_count": 198,
+                "search_token_count": 207,
+                "score": 0.03252247488101534,
+                "rank": 2,
+                "bm25_score": 6.559593894603732,
+                "bm25_rank": 2,
+                "dense_score": 0.6452664732933044,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_f1_score#006",
+                "doc_id": "sklearn_f1_score",
+                "chunk_index": 6,
+                "title": "f1_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "f1_score"
+                },
+                "text": ":   Sets the value to return when there is a zero division, i.e. when all\npredictions and labels are negative.  \nNotes:\n- If set to “warn”, this acts like 0, but a warning is also raised.\n- If set to `np.nan`, such values will be excluded from the average.  \nAdded in version 1.3: `np.nan` option was added.  \nReturns:\n:   **f1_score**: float or array of float, shape = [n_unique_labels]\n:   F1 score of the positive class in binary classification or weighted\naverage of the F1 scores of each class for the multiclass task.  \nSee also  \n`fbeta_score`\n:   Compute the F-beta score.  \n`precision_recall_fscore_support`\n:   Compute the precision, recall, F-score, and support.  \n`jaccard_score`\n:   Compute the Jaccard similarity coefficient score.",
+                "search_text": "scikit-learn\nf1_score\n\n:   Sets the value to return when there is a zero division, i.e. when all\npredictions and labels are negative.  \nNotes:\n- If set to “warn”, this acts like 0, but a warning is also raised.\n- If set to `np.nan`, such values will be excluded from the average.  \nAdded in version 1.3: `np.nan` option was added.  \nReturns:\n:   **f1_score**: float or array of float, shape = [n_unique_labels]\n:   F1 score of the positive class in binary classification or weighted\naverage of the F1 scores of each class for the multiclass task.  \nSee also  \n`fbeta_score`\n:   Compute the F-beta score.  \n`precision_recall_fscore_support`\n:   Compute the precision, recall, F-score, and support.  \n`jaccard_score`\n:   Compute the Jaccard similarity coefficient score.",
+                "token_count": 193,
+                "search_token_count": 202,
+                "score": 0.03055037313432836,
+                "rank": 3,
+                "bm25_score": 5.075992715460799,
+                "bm25_rank": 7,
+                "dense_score": 0.49978262186050415,
+                "dense_rank": 4
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_f1_score#002",
+                "doc_id": "sklearn_f1_score",
+                "chunk_index": 2,
+                "title": "f1_score",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "f1_score"
+                },
+                "text": "`average=None`). Similarly, for multiclass and multilabel targets,\nF1 score for all `labels` are either returned or averaged depending on the\n`average` parameter. Use `labels` specify the set of labels to calculate F1 score\nfor.  \nRead more in the User Guide.  \nParameters:\n:   **y_true**: 1d array-like, or label indicator array / sparse matrix\n:   Ground truth (correct) target values. Sparse matrix is only supported when\ntargets are of multilabel type.  \n**y_pred**: 1d array-like, or label indicator array / sparse matrix\n:   Estimated targets as returned by a classifier. Sparse matrix is only\nsupported when targets are of multilabel type.  \n**labels**: array-like, default=None\n:   The set of labels to include when `average != 'binary'`, and their\norder if `average is None`. Labels present in the data can be",
+                "search_text": "scikit-learn\nf1_score\n\n`average=None`). Similarly, for multiclass and multilabel targets,\nF1 score for all `labels` are either returned or averaged depending on the\n`average` parameter. Use `labels` specify the set of labels to calculate F1 score\nfor.  \nRead more in the User Guide.  \nParameters:\n:   **y_true**: 1d array-like, or label indicator array / sparse matrix\n:   Ground truth (correct) target values. Sparse matrix is only supported when\ntargets are of multilabel type.  \n**y_pred**: 1d array-like, or label indicator array / sparse matrix\n:   Estimated targets as returned by a classifier. Sparse matrix is only\nsupported when targets are of multilabel type.  \n**labels**: array-like, default=None\n:   The set of labels to include when `average != 'binary'`, and their\norder if `average is None`. Labels present in the data can be",
+                "token_count": 200,
+                "search_token_count": 209,
+                "score": 0.029877369007803793,
+                "rank": 4,
+                "bm25_score": 5.189450538528268,
+                "bm25_rank": 5,
+                "dense_score": 0.4448060393333435,
+                "dense_rank": 9
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_precision_recall_example#018",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 18,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall",
+                    "h2": "In binary classification settings",
+                    "h3": "Dataset and model"
+                },
+                "text": "| scale_ scale_: ndarray of shape (n_features,) or None  Per feature relative scaling of the data to achieve zero mean and unit variance. Generally this is calculated using `np.sqrt(var_)`. If a variance is zero, we can't achieve unit variance, and the data is left as-is, giving a scaling factor of 1. `scale_` is equal to `None` when `with_std=False`. | ndarray[float64](804,) | [0.59,0.51,1.41,...,0.9 ,0.82,0.98] |",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\nIn binary classification settings\nDataset and model\n\n| scale_ scale_: ndarray of shape (n_features,) or None  Per feature relative scaling of the data to achieve zero mean and unit variance. Generally this is calculated using `np.sqrt(var_)`. If a variance is zero, we can't achieve unit variance, and the data is left as-is, giving a scaling factor of 1. `scale_` is equal to `None` when `with_std=False`. | ndarray[float64](804,) | [0.59,0.51,1.41,...,0.9 ,0.82,0.98] |",
+                "token_count": 144,
+                "search_token_count": 166,
+                "score": 0.015873015873015872,
+                "rank": 5,
+                "bm25_score": 5.846437705625671,
+                "bm25_rank": 3,
+                "dense_score": null,
+                "dense_rank": null
+            }
+        ],
+        "retrieval_hit": true,
+        "citation_validation": {
+            "cited_source_ids": [
+                1,
+                2
+            ],
+            "valid_source_ids": [
+                1,
+                2
+            ],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": 1.0,
+        "citation_present": true,
+        "latency": {
+            "retrieval_seconds": 0.019381399964913726,
+            "generation_seconds": 1.3827518000034615,
+            "total_seconds": 1.4023941999766976
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-011",
+        "query": "How reliable are the positive predictions?",
+        "category": "semantic",
+        "relevant_chunk_ids": [
+            "sklearn_precision_score#000",
+            "sklearn_classification_metrics#044",
+            "sklearn_precision_recall_example#001",
+            "sklearn_precision_recall_example#002",
+            "sklearn_precision_recall_example#003"
+        ],
+        "expected_answer": "Precision measures the proportion of positive predictions that are correct.",
+        "answerable": true,
+        "development_query": true,
+        "generated_answer": "Based on the provided evidence, the available documentation does not contain enough information to answer the question of how reliable the positive predictions are in general. However, it notes that prioritizing a high recall rate—such as in a tumor-detection scenario where missing a case is costlier than further diagnostic tests—comes with the trade-off of potentially more false-positive predictions, which reduces the precision (reliability) of the model's positive predictions [Source 1].",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_classification_threshold_tuning#003",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 3,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction"
+                },
+                "text": "Consider a scenario where a predictive model is being deployed to assist\nphysicians in detecting tumors. In this setting, physicians will most likely be\ninterested in identifying all patients with cancer and not missing anyone with cancer so\nthat they can provide them with the right treatment. In other words, physicians\nprioritize achieving a high recall rate. This emphasis on recall comes, of course, with\nthe trade-off of potentially more false-positive predictions, reducing the precision of\nthe model. That is a risk physicians are willing to take because the cost of a missed\ncancer is much higher than the cost of further diagnostic tests. Consequently, when it\ncomes to deciding whether to classify a patient as having cancer or not, it may be more\nbeneficial to classify them as positive for cancer when the conditional probability\nestimate is much lower than 0.5.",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n\nConsider a scenario where a predictive model is being deployed to assist\nphysicians in detecting tumors. In this setting, physicians will most likely be\ninterested in identifying all patients with cancer and not missing anyone with cancer so\nthat they can provide them with the right treatment. In other words, physicians\nprioritize achieving a high recall rate. This emphasis on recall comes, of course, with\nthe trade-off of potentially more false-positive predictions, reducing the precision of\nthe model. That is a risk physicians are willing to take because the cost of a missed\ncancer is much higher than the cost of further diagnostic tests. Consequently, when it\ncomes to deciding whether to classify a patient as having cancer or not, it may be more\nbeneficial to classify them as positive for cancer when the conditional probability\nestimate is much lower than 0.5.",
+                "token_count": 164,
+                "search_token_count": 186,
+                "score": 0.031099324975891997,
+                "rank": 1,
+                "bm25_score": 6.477947642190191,
+                "bm25_rank": 8,
+                "dense_score": 0.4146888852119446,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_precision_recall_example#034",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 34,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall",
+                    "h2": "In binary classification settings",
+                    "h3": "Plot the Precision-Recall curve"
+                },
+                "text": "### Plot the Precision-Recall curve  \nTo plot the precision-recall curve, you should use\n`PrecisionRecallDisplay`. There are three\nmethods available:  \n* for plotting a single curve:  \n+ `from_estimator` for when you\nhave not computed the predictions\n+ `from_predictions` for when\nyou already have the predictions\n* for plotting multiple curves using cross-validation results:\n`from_cv_results`  \nLet’s first plot the precision-recall curve without the classifier\npredictions. We use\n`from_estimator` that\ncomputes the predictions for us before plotting the curve.  \n```\nfrom sklearn.metrics import PrecisionRecallDisplay",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\nIn binary classification settings\nPlot the Precision-Recall curve\n\n### Plot the Precision-Recall curve  \nTo plot the precision-recall curve, you should use\n`PrecisionRecallDisplay`. There are three\nmethods available:  \n* for plotting a single curve:  \n+ `from_estimator` for when you\nhave not computed the predictions\n+ `from_predictions` for when\nyou already have the predictions\n* for plotting multiple curves using cross-validation results:\n`from_cv_results`  \nLet’s first plot the precision-recall curve without the classifier\npredictions. We use\n`from_estimator` that\ncomputes the predictions for us before plotting the curve.  \n```\nfrom sklearn.metrics import PrecisionRecallDisplay",
+                "token_count": 143,
+                "search_token_count": 167,
+                "score": 0.01639344262295082,
+                "rank": 2,
+                "bm25_score": 7.5953779356902515,
+                "bm25_rank": 1,
+                "dense_score": null,
+                "dense_rank": null
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_classification_metrics#123",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 123,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.19. Class likelihood ratios"
+                },
+                "text": "Mathematical divergences  \nThe positive likelihood ratio (`LR+`) is undefined when \\(fp=0\\), meaning the\nclassifier does not misclassify any negative labels as positives. This condition can\neither indicate a perfect identification of all the negative cases or, if there are\nalso no true positive predictions (\\(tp=0\\)), that the classifier does not predict\nthe positive class at all. In the first case, `LR+` can be interpreted as `np.inf`, in\nthe second case (for instance, with highly imbalanced data) it can be interpreted as\n`np.nan`.  \nThe negative likelihood ratio (`LR-`) is undefined when \\(tn=0\\). Such\ndivergence is invalid, as \\(LR_- > 1.0\\) would indicate an increase in the odds of",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.19. Class likelihood ratios\n\nMathematical divergences  \nThe positive likelihood ratio (`LR+`) is undefined when \\(fp=0\\), meaning the\nclassifier does not misclassify any negative labels as positives. This condition can\neither indicate a perfect identification of all the negative cases or, if there are\nalso no true positive predictions (\\(tp=0\\)), that the classifier does not predict\nthe positive class at all. In the first case, `LR+` can be interpreted as `np.inf`, in\nthe second case (for instance, with highly imbalanced data) it can be interpreted as\n`np.nan`.  \nThe negative likelihood ratio (`LR-`) is undefined when \\(tn=0\\). Such\ndivergence is invalid, as \\(LR_- > 1.0\\) would indicate an increase in the odds of",
+                "token_count": 188,
+                "search_token_count": 218,
+                "score": 0.016129032258064516,
+                "rank": 3,
+                "bm25_score": 7.460744138026964,
+                "bm25_rank": 2,
+                "dense_score": null,
+                "dense_rank": null
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_classification_metrics#117",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 117,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.18. Brier score loss"
+                },
+                "text": "Examples  \n* See Probability calibration of classifiers\nfor an example of Brier score loss usage to perform probability\ncalibration of classifiers.  \nReferences  \n[Brier1950]  \nG. Brier (1950).\n“Verification of forecasts expressed in terms of probability”.\nMonthly Weather Review 78(1), 1-3  \n[Murphy1973]  \nAllan H. Murphy (1973).\n“A New Vector Partition of the Probability Score”\nJournal of Applied Meteorology and Climatology, 12(4), 595-600",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.18. Brier score loss\n\nExamples  \n* See Probability calibration of classifiers\nfor an example of Brier score loss usage to perform probability\ncalibration of classifiers.  \nReferences  \n[Brier1950]  \nG. Brier (1950).\n“Verification of forecasts expressed in terms of probability”.\nMonthly Weather Review 78(1), 1-3  \n[Murphy1973]  \nAllan H. Murphy (1973).\n“A New Vector Partition of the Probability Score”\nJournal of Applied Meteorology and Climatology, 12(4), 595-600",
+                "token_count": 110,
+                "search_token_count": 141,
+                "score": 0.016129032258064516,
+                "rank": 4,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.37900519371032715,
+                "dense_rank": 2
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_precision_recall_example#038",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 38,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall",
+                    "h2": "In multi-label settings"
+                },
+                "text": "## In multi-label settings  \nThe precision-recall curve does not support the multilabel setting. However,\none can decide how to handle this case. We show such an example below.",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\nIn multi-label settings\n\n## In multi-label settings  \nThe precision-recall curve does not support the multilabel setting. However,\none can decide how to handle this case. We show such an example below.",
+                "token_count": 39,
+                "search_token_count": 58,
+                "score": 0.015873015873015872,
+                "rank": 5,
+                "bm25_score": 6.709741495580946,
+                "bm25_rank": 3,
+                "dense_score": null,
+                "dense_rank": null
+            }
+        ],
+        "retrieval_hit": false,
+        "citation_validation": {
+            "cited_source_ids": [
+                1
+            ],
+            "valid_source_ids": [
+                1
+            ],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": 1.0,
+        "citation_present": true,
+        "latency": {
+            "retrieval_seconds": 0.0269566000206396,
+            "generation_seconds": 2.141249499982223,
+            "total_seconds": 2.168422600021586
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-013",
+        "query": "What happens if my classifier never predicts a positive sample?",
+        "category": "semantic",
+        "relevant_chunk_ids": [
+            "sklearn_precision_score#006",
+            "sklearn_precision_score#007",
+            "sklearn_recall_score#000",
+            "sklearn_classification_metrics#044",
+            "sklearn_classification_metrics#123",
+            "sklearn_precision_recall_example#002"
+        ],
+        "expected_answer": "TP and FP are zero; precision is undefined (defaults to zero with warning); recall is zero if actual positives exist.",
+        "answerable": true,
+        "development_query": true,
+        "generated_answer": "Based on the provided evidence, if your classifier never predicts the positive class (which means there are no true positive predictions, or \\(tp = 0\\)):\n\n* **Positive Likelihood Ratio (`LR+`):** The positive likelihood ratio can be undefined when \\(fp = 0\\) and \\(tp = 0\\) (for instance, with highly imbalanced data), in which case it can be interpreted as `np.nan` [Source 3].",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_classification_metrics#124",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 124,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.19. Class likelihood ratios"
+                },
+                "text": "divergence is invalid, as \\(LR_- > 1.0\\) would indicate an increase in the odds of\na sample belonging to the positive class after being classified as negative, as if the\nact of classifying caused the positive condition. This includes the case of a\n`DummyClassifier` that always predicts the positive class\n(i.e. when \\(tn=fn=0\\)).  \nBoth class likelihood ratios (`LR+ and LR-`) are undefined when \\(tp=fn=0\\), which\nmeans that no samples of the positive class were present in the test set. This can\nhappen when cross-validating on highly imbalanced data and also leads to a division by\nzero.  \nIf a division by zero occurs and `raise_warning` is set to `True` (default),\n`class_likelihood_ratios` raises an `UndefinedMetricWarning` and returns",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.19. Class likelihood ratios\n\ndivergence is invalid, as \\(LR_- > 1.0\\) would indicate an increase in the odds of\na sample belonging to the positive class after being classified as negative, as if the\nact of classifying caused the positive condition. This includes the case of a\n`DummyClassifier` that always predicts the positive class\n(i.e. when \\(tn=fn=0\\)).  \nBoth class likelihood ratios (`LR+ and LR-`) are undefined when \\(tp=fn=0\\), which\nmeans that no samples of the positive class were present in the test set. This can\nhappen when cross-validating on highly imbalanced data and also leads to a division by\nzero.  \nIf a division by zero occurs and `raise_warning` is set to `True` (default),\n`class_likelihood_ratios` raises an `UndefinedMetricWarning` and returns",
+                "token_count": 197,
+                "search_token_count": 227,
+                "score": 0.03278688524590164,
+                "rank": 1,
+                "bm25_score": 10.345559956100178,
+                "bm25_rank": 1,
+                "dense_score": 0.5653796792030334,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_precision_recall_curve#001",
+                "doc_id": "sklearn_precision_recall_curve",
+                "chunk_index": 1,
+                "title": "precision_recall_curve",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_curve.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "precision_recall_curve"
+                },
+                "text": "that is negative.  \nThe recall is the ratio `tp / (tp + fn)` where `tp` is the number of\ntrue positives and `fn` the number of false negatives. The recall is\nintuitively the ability of the classifier to find all the positive samples.  \nThe last precision and recall values are 1. and 0. respectively and do not\nhave a corresponding threshold. This ensures that the graph starts on the\ny axis.  \nThe first precision and recall values are precision=class balance and recall=1.0\nwhich corresponds to a classifier that always predicts the positive class.  \nRead more in the User Guide.  \nParameters:\n:   **y_true**: array-like of shape (n_samples,)\n:   True binary labels. If labels are not either {-1, 1} or {0, 1}, then\npos_label should be explicitly given.",
+                "search_text": "scikit-learn\nprecision_recall_curve\n\nthat is negative.  \nThe recall is the ratio `tp / (tp + fn)` where `tp` is the number of\ntrue positives and `fn` the number of false negatives. The recall is\nintuitively the ability of the classifier to find all the positive samples.  \nThe last precision and recall values are 1. and 0. respectively and do not\nhave a corresponding threshold. This ensures that the graph starts on the\ny axis.  \nThe first precision and recall values are precision=class balance and recall=1.0\nwhich corresponds to a classifier that always predicts the positive class.  \nRead more in the User Guide.  \nParameters:\n:   **y_true**: array-like of shape (n_samples,)\n:   True binary labels. If labels are not either {-1, 1} or {0, 1}, then\npos_label should be explicitly given.",
+                "token_count": 188,
+                "search_token_count": 199,
+                "score": 0.03200204813108039,
+                "rank": 2,
+                "bm25_score": 9.447913368517533,
+                "bm25_rank": 2,
+                "dense_score": 0.4937065839767456,
+                "dense_rank": 3
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_classification_metrics#123",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 123,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.19. Class likelihood ratios"
+                },
+                "text": "Mathematical divergences  \nThe positive likelihood ratio (`LR+`) is undefined when \\(fp=0\\), meaning the\nclassifier does not misclassify any negative labels as positives. This condition can\neither indicate a perfect identification of all the negative cases or, if there are\nalso no true positive predictions (\\(tp=0\\)), that the classifier does not predict\nthe positive class at all. In the first case, `LR+` can be interpreted as `np.inf`, in\nthe second case (for instance, with highly imbalanced data) it can be interpreted as\n`np.nan`.  \nThe negative likelihood ratio (`LR-`) is undefined when \\(tn=0\\). Such\ndivergence is invalid, as \\(LR_- > 1.0\\) would indicate an increase in the odds of",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.19. Class likelihood ratios\n\nMathematical divergences  \nThe positive likelihood ratio (`LR+`) is undefined when \\(fp=0\\), meaning the\nclassifier does not misclassify any negative labels as positives. This condition can\neither indicate a perfect identification of all the negative cases or, if there are\nalso no true positive predictions (\\(tp=0\\)), that the classifier does not predict\nthe positive class at all. In the first case, `LR+` can be interpreted as `np.inf`, in\nthe second case (for instance, with highly imbalanced data) it can be interpreted as\n`np.nan`.  \nThe negative likelihood ratio (`LR-`) is undefined when \\(tn=0\\). Such\ndivergence is invalid, as \\(LR_- > 1.0\\) would indicate an increase in the odds of",
+                "token_count": 188,
+                "search_token_count": 218,
+                "score": 0.030621785881252923,
+                "rank": 3,
+                "bm25_score": 5.95562185313257,
+                "bm25_rank": 9,
+                "dense_score": 0.5124083757400513,
+                "dense_rank": 2
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_classification_threshold_tuning#004",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 4,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold"
+                },
+                "text": "## 3.3.1. Post-tuning the decision threshold  \nOne solution to address the problem stated in the introduction is to tune the decision\nthreshold of the classifier once the model has been trained. The\n`TunedThresholdClassifierCV` tunes this threshold using\nan internal cross-validation. The optimum threshold is chosen to maximize a given\nmetric.  \nThe following image illustrates the tuning of the decision threshold for a gradient\nboosting classifier. While the vanilla and tuned classifiers provide the same\npredict_proba outputs and thus the same Receiver Operating Characteristic (ROC)\nand Precision-Recall curves, the class label predictions differ because of the tuned\ndecision threshold. The vanilla classifier predicts the class of interest for a\nconditional probability greater than 0.5 while the tuned classifier predicts the class\nof interest for a very low probability (around 0.02). This decision threshold optimizes\na utility metric defined by the business (in this case an insurance company).",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n\n## 3.3.1. Post-tuning the decision threshold  \nOne solution to address the problem stated in the introduction is to tune the decision\nthreshold of the classifier once the model has been trained. The\n`TunedThresholdClassifierCV` tunes this threshold using\nan internal cross-validation. The optimum threshold is chosen to maximize a given\nmetric.  \nThe following image illustrates the tuning of the decision threshold for a gradient\nboosting classifier. While the vanilla and tuned classifiers provide the same\npredict_proba outputs and thus the same Receiver Operating Characteristic (ROC)\nand Precision-Recall curves, the class label predictions differ because of the tuned\ndecision threshold. The vanilla classifier predicts the class of interest for a\nconditional probability greater than 0.5 while the tuned classifier predicts the class\nof interest for a very low probability (around 0.02). This decision threshold optimizes\na utility metric defined by the business (in this case an insurance company).",
+                "token_count": 199,
+                "search_token_count": 233,
+                "score": 0.015873015873015872,
+                "rank": 4,
+                "bm25_score": 8.525519775794201,
+                "bm25_rank": 3,
+                "dense_score": null,
+                "dense_rank": null
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_classification_metrics#119",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 119,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.19. Class likelihood ratios"
+                },
+                "text": "balanced classes, such as a case-control study, while the target application,\ni.e. the general population, has very low prevalence.  \nThe positive likelihood ratio \\(LR_+\\) is the probability of a classifier to\ncorrectly predict that a sample belongs to the positive class divided by the\nprobability of predicting the positive class for a sample belonging to the\nnegative class:  \n\\[LR_+ = \\frac{\\text{PR}(P+|T+)}{\\text{PR}(P+|T-)}.\\]  \nThe notation here refers to predicted (\\(P\\)) or true (\\(T\\)) label and\nthe sign \\(+\\) and \\(-\\) refer to the positive and negative class,\nrespectively, e.g. \\(P+\\) stands for “predicted positive”.",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.19. Class likelihood ratios\n\nbalanced classes, such as a case-control study, while the target application,\ni.e. the general population, has very low prevalence.  \nThe positive likelihood ratio \\(LR_+\\) is the probability of a classifier to\ncorrectly predict that a sample belongs to the positive class divided by the\nprobability of predicting the positive class for a sample belonging to the\nnegative class:  \n\\[LR_+ = \\frac{\\text{PR}(P+|T+)}{\\text{PR}(P+|T-)}.\\]  \nThe notation here refers to predicted (\\(P\\)) or true (\\(T\\)) label and\nthe sign \\(+\\) and \\(-\\) refer to the positive and negative class,\nrespectively, e.g. \\(P+\\) stands for “predicted positive”.",
+                "token_count": 182,
+                "search_token_count": 212,
+                "score": 0.015625,
+                "rank": 5,
+                "bm25_score": 8.039500785411915,
+                "bm25_rank": 4,
+                "dense_score": null,
+                "dense_rank": null
+            }
+        ],
+        "retrieval_hit": true,
+        "citation_validation": {
+            "cited_source_ids": [
+                3
+            ],
+            "valid_source_ids": [
+                3
+            ],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": 1.0,
+        "citation_present": true,
+        "latency": {
+            "retrieval_seconds": 0.019639000005554408,
+            "generation_seconds": 0.7820819999906234,
+            "total_seconds": 0.8019362000050023
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-015",
+        "query": "How can I combine precision and recall into one metric?",
+        "category": "semantic",
+        "relevant_chunk_ids": [
+            "sklearn_f1_score#000",
+            "sklearn_classification_metrics#044",
+            "sklearn_classification_metrics#045"
+        ],
+        "expected_answer": "Use F1, the harmonic mean, or F-beta for unequal weighting.",
+        "answerable": true,
+        "development_query": false,
+        "generated_answer": "Based on the provided evidence, you can combine precision and recall by using an F-measure (such as the $F_1$ score or $F_\\beta$ score) [Source 5]. \n\nIn multiclass and multilabel classification tasks, the notions of precision, recall, and F-measures can be applied to each label independently, and results can be combined across labels using the `average` argument in functions like `f1_score`, `fbeta_score`, and `precision_recall_fscore_support` [Source 5].",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_classification_threshold_tuning#005",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 5,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.1. Options to tune the decision threshold"
+                },
+                "text": "### 3.3.1.1. Options to tune the decision threshold  \nThe decision threshold can be tuned through different strategies controlled by the\nparameter `scoring`.  \nOne way to tune the threshold is by maximizing a pre-defined scikit-learn metric. These\nmetrics can be found by calling the function `get_scorer_names`.\nBy default, the balanced accuracy is the metric used but be aware that one should choose\na meaningful metric for their use case.  \nNote  \nIt is important to notice that these metrics come with default parameters, notably\nthe label of the class of interest (i.e. `pos_label`). Thus, if this label is not\nthe right one for your application, you need to define a scorer and pass the right\n`pos_label` (and additional parameters) using the\n`make_scorer`. Refer to Callable scorers to get\ninformation to define your own scoring function. For instance, we show how to pass",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.1. Options to tune the decision threshold\n\n### 3.3.1.1. Options to tune the decision threshold  \nThe decision threshold can be tuned through different strategies controlled by the\nparameter `scoring`.  \nOne way to tune the threshold is by maximizing a pre-defined scikit-learn metric. These\nmetrics can be found by calling the function `get_scorer_names`.\nBy default, the balanced accuracy is the metric used but be aware that one should choose\na meaningful metric for their use case.  \nNote  \nIt is important to notice that these metrics come with default parameters, notably\nthe label of the class of interest (i.e. `pos_label`). Thus, if this label is not\nthe right one for your application, you need to define a scorer and pass the right\n`pos_label` (and additional parameters) using the\n`make_scorer`. Refer to Callable scorers to get\ninformation to define your own scoring function. For instance, we show how to pass",
+                "token_count": 200,
+                "search_token_count": 248,
+                "score": 0.01639344262295082,
+                "rank": 1,
+                "bm25_score": 12.497938523502613,
+                "bm25_rank": 1,
+                "dense_score": null,
+                "dense_rank": null
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_precision_recall_example#001",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 1,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall"
+                },
+                "text": "# Precision-Recall  \nExample of Precision-Recall metric to evaluate classifier output quality.  \nPrecision-Recall is a useful measure of success of prediction when the\nclasses are very imbalanced. In information retrieval, precision is a\nmeasure of the fraction of relevant items among actually returned items while recall\nis a measure of the fraction of items that were returned among all items that should\nhave been returned. ‘Relevancy’ here refers to items that are\npositively labeled, i.e., true positives and false negatives.  \nPrecision (\\(P\\)) is defined as the number of true positives (\\(T_p\\))\nover the number of true positives plus the number of false positives\n(\\(F_p\\)).  \n\\[P = \\frac{T_p}{T_p+F_p}\\]",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\n\n# Precision-Recall  \nExample of Precision-Recall metric to evaluate classifier output quality.  \nPrecision-Recall is a useful measure of success of prediction when the\nclasses are very imbalanced. In information retrieval, precision is a\nmeasure of the fraction of relevant items among actually returned items while recall\nis a measure of the fraction of items that were returned among all items that should\nhave been returned. ‘Relevancy’ here refers to items that are\npositively labeled, i.e., true positives and false negatives.  \nPrecision (\\(P\\)) is defined as the number of true positives (\\(T_p\\))\nover the number of true positives plus the number of false positives\n(\\(F_p\\)).  \n\\[P = \\frac{T_p}{T_p+F_p}\\]",
+                "token_count": 177,
+                "search_token_count": 191,
+                "score": 0.01639344262295082,
+                "rank": 2,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.6470946669578552,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_precision_recall_example#038",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 38,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall",
+                    "h2": "In multi-label settings"
+                },
+                "text": "## In multi-label settings  \nThe precision-recall curve does not support the multilabel setting. However,\none can decide how to handle this case. We show such an example below.",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\nIn multi-label settings\n\n## In multi-label settings  \nThe precision-recall curve does not support the multilabel setting. However,\none can decide how to handle this case. We show such an example below.",
+                "token_count": 39,
+                "search_token_count": 58,
+                "score": 0.016129032258064516,
+                "rank": 3,
+                "bm25_score": 10.277846126498192,
+                "bm25_rank": 2,
+                "dense_score": null,
+                "dense_rank": null
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_precision_recall_example#042",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 42,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall",
+                    "h2": "In multi-label settings",
+                    "h3": "The average precision score in multi-label settings"
+                },
+                "text": "# A \"micro-average\": quantifying score on all classes jointly\nprecision[\"micro\"], recall[\"micro\"], _ = precision_recall_curve(\nY_test.ravel(), y_score.ravel()\n)\naverage_precision[\"micro\"] = average_precision_score(Y_test, y_score, average=\"micro\")\n```",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\nIn multi-label settings\nThe average precision score in multi-label settings\n\n# A \"micro-average\": quantifying score on all classes jointly\nprecision[\"micro\"], recall[\"micro\"], _ = precision_recall_curve(\nY_test.ravel(), y_score.ravel()\n)\naverage_precision[\"micro\"] = average_precision_score(Y_test, y_score, average=\"micro\")\n```",
+                "token_count": 88,
+                "search_token_count": 116,
+                "score": 0.016129032258064516,
+                "rank": 4,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.6218918561935425,
+                "dense_rank": 2
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_classification_metrics#050",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 50,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.9. Precision, recall and F-measures",
+                    "h4": "3.4.4.9.2. Multiclass and multilabel classification"
+                },
+                "text": "#### 3.4.4.9.2. Multiclass and multilabel classification  \nIn a multiclass and multilabel classification task, the notions of precision,\nrecall, and F-measures can be applied to each label independently.\nThere are a few ways to combine results across labels,\nspecified by the `average` argument to the\n`average_precision_score`, `f1_score`,\n`fbeta_score`, `precision_recall_fscore_support`,\n`precision_score` and `recall_score` functions, as described\nabove.  \nNote the following behaviors when averaging:  \n* If all labels are included, “micro”-averaging in a multiclass setting will produce\nprecision, recall and \\(F\\) that are all identical to accuracy.\n* “weighted” averaging may produce an F-score that is not between precision and recall.\n* “macro” averaging for F-measures is calculated as the arithmetic mean over",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.9. Precision, recall and F-measures\n3.4.4.9.2. Multiclass and multilabel classification\n\n#### 3.4.4.9.2. Multiclass and multilabel classification  \nIn a multiclass and multilabel classification task, the notions of precision,\nrecall, and F-measures can be applied to each label independently.\nThere are a few ways to combine results across labels,\nspecified by the `average` argument to the\n`average_precision_score`, `f1_score`,\n`fbeta_score`, `precision_recall_fscore_support`,\n`precision_score` and `recall_score` functions, as described\nabove.  \nNote the following behaviors when averaging:  \n* If all labels are included, “micro”-averaging in a multiclass setting will produce\nprecision, recall and \\(F\\) that are all identical to accuracy.\n* “weighted” averaging may produce an F-score that is not between precision and recall.\n* “macro” averaging for F-measures is calculated as the arithmetic mean over",
+                "token_count": 199,
+                "search_token_count": 250,
+                "score": 0.015873015873015872,
+                "rank": 5,
+                "bm25_score": 8.660890443383797,
+                "bm25_rank": 3,
+                "dense_score": null,
+                "dense_rank": null
+            }
+        ],
+        "retrieval_hit": false,
+        "citation_validation": {
+            "cited_source_ids": [
+                5
+            ],
+            "valid_source_ids": [
+                5
+            ],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": 1.0,
+        "citation_present": true,
+        "latency": {
+            "retrieval_seconds": 0.019399100041482598,
+            "generation_seconds": 0.8087571000214666,
+            "total_seconds": 0.828457499970682
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-017",
+        "query": "Why should threshold tuning not use the training data?",
+        "category": "complex",
+        "relevant_chunk_ids": [
+            "sklearn_classification_threshold_tuning#008",
+            "sklearn_classification_threshold_tuning#009"
+        ],
+        "expected_answer": "Using training data again risks overfitting; use separate validation data or internal cross-validation.",
+        "answerable": true,
+        "development_query": true,
+        "generated_answer": "You should never use the same data for training the classifier and tuning the decision threshold due to the risk of overfitting [Source 1].",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_classification_threshold_tuning#008",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 8,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.2. Important notes regarding the internal cross-validation"
+                },
+                "text": "### 3.3.1.2. Important notes regarding the internal cross-validation  \nBy default `TunedThresholdClassifierCV` uses a 5-fold\nstratified cross-validation to tune the decision threshold. The parameter `cv` allows to\ncontrol the cross-validation strategy. It is possible to bypass cross-validation by\nsetting `cv=\"prefit\"` and providing a fitted classifier. In this case, the decision\nthreshold is tuned on the data provided to the `fit` method.  \nHowever, you should be extremely careful when using this option. You should never use\nthe same data for training the classifier and tuning the decision threshold due to the\nrisk of overfitting. Refer to the following example section for more details (cf.\nConsideration regarding model refitting and cross-validation). If you have limited resources, consider using\na float number for `cv` to limit to an internal single train-test split.",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.2. Important notes regarding the internal cross-validation\n\n### 3.3.1.2. Important notes regarding the internal cross-validation  \nBy default `TunedThresholdClassifierCV` uses a 5-fold\nstratified cross-validation to tune the decision threshold. The parameter `cv` allows to\ncontrol the cross-validation strategy. It is possible to bypass cross-validation by\nsetting `cv=\"prefit\"` and providing a fitted classifier. In this case, the decision\nthreshold is tuned on the data provided to the `fit` method.  \nHowever, you should be extremely careful when using this option. You should never use\nthe same data for training the classifier and tuning the decision threshold due to the\nrisk of overfitting. Refer to the following example section for more details (cf.\nConsideration regarding model refitting and cross-validation). If you have limited resources, consider using\na float number for `cv` to limit to an internal single train-test split.",
+                "token_count": 195,
+                "search_token_count": 245,
+                "score": 0.03252247488101534,
+                "rank": 1,
+                "bm25_score": 18.968828528922195,
+                "bm25_rank": 1,
+                "dense_score": 0.547665536403656,
+                "dense_rank": 2
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_classification_threshold_tuning#004",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 4,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold"
+                },
+                "text": "## 3.3.1. Post-tuning the decision threshold  \nOne solution to address the problem stated in the introduction is to tune the decision\nthreshold of the classifier once the model has been trained. The\n`TunedThresholdClassifierCV` tunes this threshold using\nan internal cross-validation. The optimum threshold is chosen to maximize a given\nmetric.  \nThe following image illustrates the tuning of the decision threshold for a gradient\nboosting classifier. While the vanilla and tuned classifiers provide the same\npredict_proba outputs and thus the same Receiver Operating Characteristic (ROC)\nand Precision-Recall curves, the class label predictions differ because of the tuned\ndecision threshold. The vanilla classifier predicts the class of interest for a\nconditional probability greater than 0.5 while the tuned classifier predicts the class\nof interest for a very low probability (around 0.02). This decision threshold optimizes\na utility metric defined by the business (in this case an insurance company).",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n\n## 3.3.1. Post-tuning the decision threshold  \nOne solution to address the problem stated in the introduction is to tune the decision\nthreshold of the classifier once the model has been trained. The\n`TunedThresholdClassifierCV` tunes this threshold using\nan internal cross-validation. The optimum threshold is chosen to maximize a given\nmetric.  \nThe following image illustrates the tuning of the decision threshold for a gradient\nboosting classifier. While the vanilla and tuned classifiers provide the same\npredict_proba outputs and thus the same Receiver Operating Characteristic (ROC)\nand Precision-Recall curves, the class label predictions differ because of the tuned\ndecision threshold. The vanilla classifier predicts the class of interest for a\nconditional probability greater than 0.5 while the tuned classifier predicts the class\nof interest for a very low probability (around 0.02). This decision threshold optimizes\na utility metric defined by the business (in this case an insurance company).",
+                "token_count": 199,
+                "search_token_count": 233,
+                "score": 0.031544957774465976,
+                "rank": 2,
+                "bm25_score": 10.796780374706682,
+                "bm25_rank": 6,
+                "dense_score": 0.6024582386016846,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_classification_threshold_tuning#012",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 12,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.5. Examples"
+                },
+                "text": "### 3.3.1.5. Examples  \n* See the example entitled\nPost-hoc tuning the cut-off point of decision function,\nto get insights on the post-tuning of the decision threshold.\n* See the example entitled\nPost-tuning the decision threshold for cost-sensitive learning,\nto learn about cost-sensitive learning and decision threshold tuning.",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.5. Examples\n\n### 3.3.1.5. Examples  \n* See the example entitled\nPost-hoc tuning the cut-off point of decision function,\nto get insights on the post-tuning of the decision threshold.\n* See the example entitled\nPost-tuning the decision threshold for cost-sensitive learning,\nto learn about cost-sensitive learning and decision threshold tuning.",
+                "token_count": 72,
+                "search_token_count": 115,
+                "score": 0.03125,
+                "rank": 3,
+                "bm25_score": 12.113106329223424,
+                "bm25_rank": 4,
+                "dense_score": 0.538998007774353,
+                "dense_rank": 4
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_classification_threshold_tuning#009",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 9,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.2. Important notes regarding the internal cross-validation"
+                },
+                "text": "a float number for `cv` to limit to an internal single train-test split.  \nThe option `cv=\"prefit\"` should only be used when the provided classifier was already\ntrained, and you just want to find the best decision threshold using a new validation\nset.",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.2. Important notes regarding the internal cross-validation\n\na float number for `cv` to limit to an internal single train-test split.  \nThe option `cv=\"prefit\"` should only be used when the provided classifier was already\ntrained, and you just want to find the best decision threshold using a new validation\nset.",
+                "token_count": 58,
+                "search_token_count": 108,
+                "score": 0.03036576949620428,
+                "rank": 4,
+                "bm25_score": 13.102851736723121,
+                "bm25_rank": 3,
+                "dense_score": 0.49611347913742065,
+                "dense_rank": 9
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_classification_threshold_tuning#007",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 7,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.1. Options to tune the decision threshold"
+                },
+                "text": ">>> base_model = LogisticRegression()\n>>> model = TunedThresholdClassifierCV(base_model, scoring=scorer)\n>>> scorer(model.fit(X, y), X, y)\n0.88\n>>> # compare it with the internal score found by cross-validation\n>>> model.best_score_\nnp.float64(0.86)\n```",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.1. Options to tune the decision threshold\n\n>>> base_model = LogisticRegression()\n>>> model = TunedThresholdClassifierCV(base_model, scoring=scorer)\n>>> scorer(model.fit(X, y), X, y)\n0.88\n>>> # compare it with the internal score found by cross-validation\n>>> model.best_score_\nnp.float64(0.86)\n```",
+                "token_count": 93,
+                "search_token_count": 141,
+                "score": 0.03036576949620428,
+                "rank": 5,
+                "bm25_score": 10.31145285116019,
+                "bm25_rank": 9,
+                "dense_score": 0.5401623249053955,
+                "dense_rank": 3
+            }
+        ],
+        "retrieval_hit": true,
+        "citation_validation": {
+            "cited_source_ids": [
+                1
+            ],
+            "valid_source_ids": [
+                1
+            ],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": 1.0,
+        "citation_present": true,
+        "latency": {
+            "retrieval_seconds": 0.020006500009912997,
+            "generation_seconds": 0.8817847000318579,
+            "total_seconds": 0.9020178999635391
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-020",
+        "query": "How can I manually set a classifier decision threshold?",
+        "category": "complex",
+        "relevant_chunk_ids": [
+            "sklearn_classification_threshold_tuning#011",
+            "sklearn_classification_threshold_tuning#001"
+        ],
+        "expected_answer": "Use FixedThresholdClassifier, optionally with FrozenEstimator to avoid refitting, or threshold scores directly.",
+        "answerable": true,
+        "development_query": false,
+        "generated_answer": "To manually set the decision threshold, you can use the class `FixedThresholdClassifier` [Source 1]. If you do not want to refit the model when calling `fit`, you can wrap your sub-estimator with a `FrozenEstimator` and configure it as follows [Source 1]:\n\n`FixedThresholdClassifier(FrozenEstimator(estimator), ...)` [Source 1]",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_classification_threshold_tuning#011",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 11,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.4. Manually setting the decision threshold"
+                },
+                "text": "### 3.3.1.4. Manually setting the decision threshold  \nThe previous sections discussed strategies to find an optimal decision threshold. It is\nalso possible to manually set the decision threshold using the class\n`FixedThresholdClassifier`. In case that you don’t want\nto refit the model when calling `fit`, wrap your sub-estimator with a\n`FrozenEstimator` and do\n`FixedThresholdClassifier(FrozenEstimator(estimator), ...)`.",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.4. Manually setting the decision threshold\n\n### 3.3.1.4. Manually setting the decision threshold  \nThe previous sections discussed strategies to find an optimal decision threshold. It is\nalso possible to manually set the decision threshold using the class\n`FixedThresholdClassifier`. In case that you don’t want\nto refit the model when calling `fit`, wrap your sub-estimator with a\n`FrozenEstimator` and do\n`FixedThresholdClassifier(FrozenEstimator(estimator), ...)`.",
+                "token_count": 109,
+                "search_token_count": 156,
+                "score": 0.03278688524590164,
+                "rank": 1,
+                "bm25_score": 18.82022957916151,
+                "bm25_rank": 1,
+                "dense_score": 0.6967599987983704,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_classification_threshold_tuning#009",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 9,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.2. Important notes regarding the internal cross-validation"
+                },
+                "text": "a float number for `cv` to limit to an internal single train-test split.  \nThe option `cv=\"prefit\"` should only be used when the provided classifier was already\ntrained, and you just want to find the best decision threshold using a new validation\nset.",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.2. Important notes regarding the internal cross-validation\n\na float number for `cv` to limit to an internal single train-test split.  \nThe option `cv=\"prefit\"` should only be used when the provided classifier was already\ntrained, and you just want to find the best decision threshold using a new validation\nset.",
+                "token_count": 58,
+                "search_token_count": 108,
+                "score": 0.031746031746031744,
+                "rank": 2,
+                "bm25_score": 12.16453593208751,
+                "bm25_rank": 3,
+                "dense_score": 0.6338585615158081,
+                "dense_rank": 3
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_classification_threshold_tuning#005",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 5,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.1. Options to tune the decision threshold"
+                },
+                "text": "### 3.3.1.1. Options to tune the decision threshold  \nThe decision threshold can be tuned through different strategies controlled by the\nparameter `scoring`.  \nOne way to tune the threshold is by maximizing a pre-defined scikit-learn metric. These\nmetrics can be found by calling the function `get_scorer_names`.\nBy default, the balanced accuracy is the metric used but be aware that one should choose\na meaningful metric for their use case.  \nNote  \nIt is important to notice that these metrics come with default parameters, notably\nthe label of the class of interest (i.e. `pos_label`). Thus, if this label is not\nthe right one for your application, you need to define a scorer and pass the right\n`pos_label` (and additional parameters) using the\n`make_scorer`. Refer to Callable scorers to get\ninformation to define your own scoring function. For instance, we show how to pass",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.1. Options to tune the decision threshold\n\n### 3.3.1.1. Options to tune the decision threshold  \nThe decision threshold can be tuned through different strategies controlled by the\nparameter `scoring`.  \nOne way to tune the threshold is by maximizing a pre-defined scikit-learn metric. These\nmetrics can be found by calling the function `get_scorer_names`.\nBy default, the balanced accuracy is the metric used but be aware that one should choose\na meaningful metric for their use case.  \nNote  \nIt is important to notice that these metrics come with default parameters, notably\nthe label of the class of interest (i.e. `pos_label`). Thus, if this label is not\nthe right one for your application, you need to define a scorer and pass the right\n`pos_label` (and additional parameters) using the\n`make_scorer`. Refer to Callable scorers to get\ninformation to define your own scoring function. For instance, we show how to pass",
+                "token_count": 200,
+                "search_token_count": 248,
+                "score": 0.031054405392392875,
+                "rank": 3,
+                "bm25_score": 13.402499746279037,
+                "bm25_rank": 2,
+                "dense_score": 0.6017159819602966,
+                "dense_rank": 7
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_classification_threshold_tuning#000",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 0,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction"
+                },
+                "text": "# 3.3. Tuning the decision threshold for class prediction  \nClassification is best divided into two parts:  \n* the statistical problem of learning a model to predict, ideally, class probabilities;\n* the decision problem to take concrete action based on those probability predictions.  \nLet’s take a straightforward example related to weather forecasting: the first point is\nrelated to answering “what is the chance that it will rain tomorrow?” while the second\npoint is related to answering “should I take an umbrella tomorrow?”.  \nWhen it comes to the scikit-learn API, the first point is addressed by providing scores\nusing predict_proba or decision_function. The former returns conditional\nprobability estimates \\(P(y|X)\\) for each class, while the latter returns a decision\nscore for each class.  \nThe decision corresponding to the labels is obtained with predict. In binary\nclassification, a decision rule or action is then defined by thresholding the scores,",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n\n# 3.3. Tuning the decision threshold for class prediction  \nClassification is best divided into two parts:  \n* the statistical problem of learning a model to predict, ideally, class probabilities;\n* the decision problem to take concrete action based on those probability predictions.  \nLet’s take a straightforward example related to weather forecasting: the first point is\nrelated to answering “what is the chance that it will rain tomorrow?” while the second\npoint is related to answering “should I take an umbrella tomorrow?”.  \nWhen it comes to the scikit-learn API, the first point is addressed by providing scores\nusing predict_proba or decision_function. The former returns conditional\nprobability estimates \\(P(y|X)\\) for each class, while the latter returns a decision\nscore for each class.  \nThe decision corresponding to the labels is obtained with predict. In binary\nclassification, a decision rule or action is then defined by thresholding the scores,",
+                "token_count": 191,
+                "search_token_count": 213,
+                "score": 0.029877369007803793,
+                "rank": 4,
+                "bm25_score": 8.875227681376682,
+                "bm25_rank": 9,
+                "dense_score": 0.6044963598251343,
+                "dense_rank": 5
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_classification_threshold_tuning#010",
+                "doc_id": "sklearn_classification_threshold_tuning",
+                "chunk_index": 10,
+                "title": "classification_threshold_tuning",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+                "topic": "decision_thresholds",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "3.3. Tuning the decision threshold for class prediction",
+                    "h2": "3.3.1. Post-tuning the decision threshold",
+                    "h3": "3.3.1.3. Visualizing thresholds"
+                },
+                "text": "### 3.3.1.3. Visualizing thresholds  \nA useful visualization when tuning the decision threshold is a plot of metric values\nacross different thresholds. This is particularly valuable when there is more than\none metric of interest. The `metric_at_thresholds` function\ncomputes metric values at each unique score threshold, returning both the metric\narray and corresponding threshold values for easy plotting.",
+                "search_text": "scikit-learn\nclassification_threshold_tuning\n3.3. Tuning the decision threshold for class prediction\n3.3.1. Post-tuning the decision threshold\n3.3.1.3. Visualizing thresholds\n\n### 3.3.1.3. Visualizing thresholds  \nA useful visualization when tuning the decision threshold is a plot of metric values\nacross different thresholds. This is particularly valuable when there is more than\none metric of interest. The `metric_at_thresholds` function\ncomputes metric values at each unique score threshold, returning both the metric\narray and corresponding threshold values for easy plotting.",
+                "token_count": 82,
+                "search_token_count": 128,
+                "score": 0.029857397504456328,
+                "rank": 5,
+                "bm25_score": 8.967072701288279,
+                "bm25_rank": 8,
+                "dense_score": 0.6030422449111938,
+                "dense_rank": 6
+            }
+        ],
+        "retrieval_hit": true,
+        "citation_validation": {
+            "cited_source_ids": [
+                1
+            ],
+            "valid_source_ids": [
+                1
+            ],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": 1.0,
+        "citation_present": true,
+        "latency": {
+            "retrieval_seconds": 0.02088929997989908,
+            "generation_seconds": 0.892465099983383,
+            "total_seconds": 0.9135788000421599
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-021",
+        "query": "Explain quantum entanglement.",
+        "category": "out_of_domain",
+        "relevant_chunk_ids": [],
+        "expected_answer": "Insufficient evidence in the classification documentation corpus.",
+        "answerable": false,
+        "development_query": true,
+        "generated_answer": "Based on the provided evidence, there is no information about quantum entanglement. The available documentation focuses on machine learning classification metrics such as Hamming loss, confusion matrices, Brier score loss, and log loss. Therefore, the available documentation does not contain enough information to answer the question.",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_classification_metrics#032",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 32,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.8. Hamming loss"
+                },
+                "text": "### 3.4.4.8. Hamming loss  \nThe `hamming_loss` computes the average Hamming loss or Hamming\ndistance between two sets\nof samples.  \nIf \\(\\hat{y}_{i,j}\\) is the predicted value for the \\(j\\)-th label of a\ngiven sample \\(i\\), \\(y_{i,j}\\) is the corresponding true value,\n\\(n_\\text{samples}\\) is the number of samples and \\(n_\\text{labels}\\)\nis the number of labels, then the Hamming loss \\(L_{Hamming}\\) is defined\nas:",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.8. Hamming loss\n\n### 3.4.4.8. Hamming loss  \nThe `hamming_loss` computes the average Hamming loss or Hamming\ndistance between two sets\nof samples.  \nIf \\(\\hat{y}_{i,j}\\) is the predicted value for the \\(j\\)-th label of a\ngiven sample \\(i\\), \\(y_{i,j}\\) is the corresponding true value,\n\\(n_\\text{samples}\\) is the number of samples and \\(n_\\text{labels}\\)\nis the number of labels, then the Hamming loss \\(L_{Hamming}\\) is defined\nas:",
+                "token_count": 148,
+                "search_token_count": 178,
+                "score": 0.01639344262295082,
+                "rank": 1,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.1328759491443634,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_confusion_matrix#004",
+                "doc_id": "sklearn_confusion_matrix",
+                "chunk_index": 4,
+                "title": "confusion_matrix",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html",
+                "topic": "classification_metrics",
+                "document_type": "api_reference",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "confusion_matrix"
+                },
+                "text": "[0, 0, 1],\n[1, 0, 2]])\n```  \n```\n>>> y_true = [\"cat\", \"ant\", \"cat\", \"cat\", \"ant\", \"bird\"]\n>>> y_pred = [\"ant\", \"ant\", \"cat\", \"cat\", \"ant\", \"cat\"]\n>>> confusion_matrix(y_true, y_pred, labels=[\"ant\", \"bird\", \"cat\"])\narray([[2, 0, 0],\n[0, 0, 1],\n[1, 0, 2]])\n```  \nIn the binary case, we can extract true positives, etc. as follows:  \n```",
+                "search_text": "scikit-learn\nconfusion_matrix\n\n[0, 0, 1],\n[1, 0, 2]])\n```  \n```\n>>> y_true = [\"cat\", \"ant\", \"cat\", \"cat\", \"ant\", \"bird\"]\n>>> y_pred = [\"ant\", \"ant\", \"cat\", \"cat\", \"ant\", \"cat\"]\n>>> confusion_matrix(y_true, y_pred, labels=[\"ant\", \"bird\", \"cat\"])\narray([[2, 0, 0],\n[0, 0, 1],\n[1, 0, 2]])\n```  \nIn the binary case, we can extract true positives, etc. as follows:  \n```",
+                "token_count": 171,
+                "search_token_count": 180,
+                "score": 0.016129032258064516,
+                "rank": 2,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.1203233003616333,
+                "dense_rank": 2
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_classification_metrics#034",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 34,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.8. Hamming loss"
+                },
+                "text": "Please refer to the note below for more information.  \n```\n>>> from sklearn.metrics import hamming_loss\n>>> y_pred = [1, 2, 3, 4]\n>>> y_true = [2, 2, 3, 4]\n>>> hamming_loss(y_true, y_pred)\n0.25\n```  \nIn the multilabel case with binary label indicators:  \n```\n>>> hamming_loss(np.array([[0, 1], [1, 1]]), np.zeros((2, 2)))\n0.75\n```  \nNote  \nIn multiclass classification, the Hamming loss corresponds to the Hamming\ndistance between `y_true` and `y_pred` which is similar to the\nZero one loss function. However, while zero-one loss penalizes",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.8. Hamming loss\n\nPlease refer to the note below for more information.  \n```\n>>> from sklearn.metrics import hamming_loss\n>>> y_pred = [1, 2, 3, 4]\n>>> y_true = [2, 2, 3, 4]\n>>> hamming_loss(y_true, y_pred)\n0.25\n```  \nIn the multilabel case with binary label indicators:  \n```\n>>> hamming_loss(np.array([[0, 1], [1, 1]]), np.zeros((2, 2)))\n0.75\n```  \nNote  \nIn multiclass classification, the Hamming loss corresponds to the Hamming\ndistance between `y_true` and `y_pred` which is similar to the\nZero one loss function. However, while zero-one loss penalizes",
+                "token_count": 191,
+                "search_token_count": 221,
+                "score": 0.015873015873015872,
+                "rank": 3,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.11460471153259277,
+                "dense_rank": 3
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_classification_metrics#111",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 111,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.18. Brier score loss"
+                },
+                "text": "### 3.4.4.18. Brier score loss  \nThe `brier_score_loss` function computes the Brier score for binary and multiclass\nprobabilistic predictions and is equivalent to the mean squared error.\nQuoting Wikipedia:  \n> “The Brier score is a strictly proper scoring rule that measures the accuracy of\n> probabilistic predictions. […] [It] is applicable to tasks in which predictions\n> must assign probabilities to a set of mutually exclusive discrete outcomes or\n> classes.”  \nLet the true labels for a set of \\(N\\) data points be encoded as a 1-of-K binary\nindicator matrix \\(Y\\), i.e., \\(y_{i,k} = 1\\) if sample \\(i\\) has\nlabel \\(k\\) taken from a set of \\(K\\) labels. Let \\(\\hat{P}\\) be a matrix",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.18. Brier score loss\n\n### 3.4.4.18. Brier score loss  \nThe `brier_score_loss` function computes the Brier score for binary and multiclass\nprobabilistic predictions and is equivalent to the mean squared error.\nQuoting Wikipedia:  \n> “The Brier score is a strictly proper scoring rule that measures the accuracy of\n> probabilistic predictions. […] [It] is applicable to tasks in which predictions\n> must assign probabilities to a set of mutually exclusive discrete outcomes or\n> classes.”  \nLet the true labels for a set of \\(N\\) data points be encoded as a 1-of-K binary\nindicator matrix \\(Y\\), i.e., \\(y_{i,k} = 1\\) if sample \\(i\\) has\nlabel \\(k\\) taken from a set of \\(K\\) labels. Let \\(\\hat{P}\\) be a matrix",
+                "token_count": 199,
+                "search_token_count": 230,
+                "score": 0.015625,
+                "rank": 4,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.11436200141906738,
+                "dense_rank": 4
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_classification_metrics#074",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 74,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.12. Log loss"
+                },
+                "text": "To see how this generalizes the binary log loss given above,\nnote that in the binary case,\n\\(\\hat{p}_{i,0} = 1 - \\hat{p}_{i,1}\\) and \\(y_{i,0} = 1 - y_{i,1}\\),\nso expanding the inner sum over \\(y_{i,k} \\in \\{0,1\\}\\)\ngives the binary log loss.  \nThe `log_loss` function computes log loss given a list of ground-truth\nlabels and a probability matrix, as returned by an estimator’s `predict_proba`\nmethod.  \n```\n>>> from sklearn.metrics import log_loss\n>>> y_true = [0, 0, 1, 1]",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.12. Log loss\n\nTo see how this generalizes the binary log loss given above,\nnote that in the binary case,\n\\(\\hat{p}_{i,0} = 1 - \\hat{p}_{i,1}\\) and \\(y_{i,0} = 1 - y_{i,1}\\),\nso expanding the inner sum over \\(y_{i,k} \\in \\{0,1\\}\\)\ngives the binary log loss.  \nThe `log_loss` function computes log loss given a list of ground-truth\nlabels and a probability matrix, as returned by an estimator’s `predict_proba`\nmethod.  \n```\n>>> from sklearn.metrics import log_loss\n>>> y_true = [0, 0, 1, 1]",
+                "token_count": 178,
+                "search_token_count": 207,
+                "score": 0.015384615384615385,
+                "rank": 5,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.11095339059829712,
+                "dense_rank": 5
+            }
+        ],
+        "retrieval_hit": null,
+        "citation_validation": {
+            "cited_source_ids": [],
+            "valid_source_ids": [],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": null,
+        "citation_present": false,
+        "latency": {
+            "retrieval_seconds": 0.019760900002438575,
+            "generation_seconds": 1.4216703999554738,
+            "total_seconds": 1.4416461000218987
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    },
+    {
+        "query_id": "RET-023",
+        "query": "Explain database transaction isolation levels.",
+        "category": "out_of_domain",
+        "relevant_chunk_ids": [],
+        "expected_answer": "Insufficient evidence in the classification documentation corpus.",
+        "answerable": false,
+        "development_query": false,
+        "generated_answer": "The available documentation does not contain enough information to answer the question about database transaction isolation levels.",
+        "retrieved_sources": [
+            {
+                "source_id": 1,
+                "chunk_id": "sklearn_classification_metrics#103",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 103,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.16. Detection error tradeoff (DET)"
+                },
+                "text": "### 3.4.4.16. Detection error tradeoff (DET)  \nThe function `det_curve` computes the\ndetection error tradeoff curve (DET) curve [WikipediaDET2017].\nQuoting Wikipedia:  \n> “A detection error tradeoff (DET) graph is a graphical plot of error rates\n> for binary classification systems, plotting false reject rate vs. false\n> accept rate. The x- and y-axes are scaled non-linearly by their standard\n> normal deviates (or just by logarithmic transformation), yielding tradeoff\n> curves that are more linear than ROC curves, and use most of the image area\n> to highlight the differences of importance in the critical operating region.”  \nDET curves are a variation of receiver operating characteristic (ROC) curves\nwhere False Negative Rate is plotted on the y-axis instead of True Positive\nRate.\nDET curves are commonly plotted in normal deviate scale by transformation with",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.16. Detection error tradeoff (DET)\n\n### 3.4.4.16. Detection error tradeoff (DET)  \nThe function `det_curve` computes the\ndetection error tradeoff curve (DET) curve [WikipediaDET2017].\nQuoting Wikipedia:  \n> “A detection error tradeoff (DET) graph is a graphical plot of error rates\n> for binary classification systems, plotting false reject rate vs. false\n> accept rate. The x- and y-axes are scaled non-linearly by their standard\n> normal deviates (or just by logarithmic transformation), yielding tradeoff\n> curves that are more linear than ROC curves, and use most of the image area\n> to highlight the differences of importance in the critical operating region.”  \nDET curves are a variation of receiver operating characteristic (ROC) curves\nwhere False Negative Rate is plotted on the y-axis instead of True Positive\nRate.\nDET curves are commonly plotted in normal deviate scale by transformation with",
+                "token_count": 191,
+                "search_token_count": 225,
+                "score": 0.01639344262295082,
+                "rank": 1,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.21871745586395264,
+                "dense_rank": 1
+            },
+            {
+                "source_id": 2,
+                "chunk_id": "sklearn_classification_metrics#088",
+                "doc_id": "sklearn_classification_metrics",
+                "chunk_index": 88,
+                "title": "classification_metrics",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+                "topic": "model_evaluation",
+                "document_type": "user_guide",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h2": "3.4.4. Classification metrics",
+                    "h3": "3.4.4.15. Receiver operating characteristic (ROC)"
+                },
+                "text": "### 3.4.4.15. Receiver operating characteristic (ROC)  \nThe function `roc_curve` computes the\nreceiver operating characteristic curve, or ROC curve.\nQuoting Wikipedia :  \n> “A receiver operating characteristic (ROC), or simply ROC curve, is a\n> graphical plot which illustrates the performance of a binary classifier\n> system as its discrimination threshold is varied. It is created by plotting\n> the fraction of true positives out of the positives (TPR = true positive\n> rate) vs. the fraction of false positives out of the negatives (FPR = false\n> positive rate), at various threshold settings. TPR is also known as\n> sensitivity, and FPR is one minus the specificity or true negative rate.”  \nThis function requires the true binary value and the target scores, which can\neither be probability estimates of the positive class or non-thresholded decision values",
+                "search_text": "scikit-learn\nclassification_metrics\n3.4.4. Classification metrics\n3.4.4.15. Receiver operating characteristic (ROC)\n\n### 3.4.4.15. Receiver operating characteristic (ROC)  \nThe function `roc_curve` computes the\nreceiver operating characteristic curve, or ROC curve.\nQuoting Wikipedia :  \n> “A receiver operating characteristic (ROC), or simply ROC curve, is a\n> graphical plot which illustrates the performance of a binary classifier\n> system as its discrimination threshold is varied. It is created by plotting\n> the fraction of true positives out of the positives (TPR = true positive\n> rate) vs. the fraction of false positives out of the negatives (FPR = false\n> positive rate), at various threshold settings. TPR is also known as\n> sensitivity, and FPR is one minus the specificity or true negative rate.”  \nThis function requires the true binary value and the target scores, which can\neither be probability estimates of the positive class or non-thresholded decision values",
+                "token_count": 184,
+                "search_token_count": 217,
+                "score": 0.016129032258064516,
+                "rank": 2,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.15012286603450775,
+                "dense_rank": 2
+            },
+            {
+                "source_id": 3,
+                "chunk_id": "sklearn_precision_recall_example#030",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 30,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall",
+                    "h2": "In binary classification settings",
+                    "h3": "Dataset and model"
+                },
+                "text": "`[w_x_1, ..., w_x_n, w_intercept\\*intercept_scaling]`, where `w_x_1, ..., w_x_n` represent the feature weights and the intercept weight is scaled by `intercept_scaling`. This scaling allows the intercept term to have a different regularization behavior compared to the other features. | 1 |",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\nIn binary classification settings\nDataset and model\n\n`[w_x_1, ..., w_x_n, w_intercept\\*intercept_scaling]`, where `w_x_1, ..., w_x_n` represent the feature weights and the intercept weight is scaled by `intercept_scaling`. This scaling allows the intercept term to have a different regularization behavior compared to the other features. | 1 |",
+                "token_count": 86,
+                "search_token_count": 108,
+                "score": 0.015873015873015872,
+                "rank": 3,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.13652943074703217,
+                "dense_rank": 3
+            },
+            {
+                "source_id": 4,
+                "chunk_id": "sklearn_precision_recall_example#027",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 27,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall",
+                    "h2": "In binary classification settings",
+                    "h3": "Dataset and model"
+                },
+                "text": "|  | multi_class multi_class: {'ovr', 'crammer_singer'}, default='ovr'  Determines the multi-class strategy if `y` contains more than two classes. ``\"ovr\"`` trains n_classes one-vs-rest classifiers, while ``\"crammer_singer\"`` optimizes a joint objective over all classes. While `crammer_singer` is interesting from a theoretical perspective as it is consistent, it is seldom used in practice as it rarely leads to better accuracy and is more expensive to compute. If ``\"crammer_singer\"`` is chosen, the options loss, penalty and dual will be ignored. | 'ovr' |",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\nIn binary classification settings\nDataset and model\n\n|  | multi_class multi_class: {'ovr', 'crammer_singer'}, default='ovr'  Determines the multi-class strategy if `y` contains more than two classes. ``\"ovr\"`` trains n_classes one-vs-rest classifiers, while ``\"crammer_singer\"`` optimizes a joint objective over all classes. While `crammer_singer` is interesting from a theoretical perspective as it is consistent, it is seldom used in practice as it rarely leads to better accuracy and is more expensive to compute. If ``\"crammer_singer\"`` is chosen, the options loss, penalty and dual will be ignored. | 'ovr' |",
+                "token_count": 159,
+                "search_token_count": 181,
+                "score": 0.015625,
+                "rank": 4,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.13034892082214355,
+                "dense_rank": 4
+            },
+            {
+                "source_id": 5,
+                "chunk_id": "sklearn_precision_recall_example#005",
+                "doc_id": "sklearn_precision_recall_example",
+                "chunk_index": 5,
+                "title": "precision_recall_example",
+                "source": "scikit-learn",
+                "source_url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+                "topic": "classification_metrics",
+                "document_type": "examples",
+                "document_version": null,
+                "retrieved_at": null,
+                "headings": {
+                    "h1": "Precision-Recall"
+                },
+                "text": "in the threshold considerably reduces precision, with only a minor gain in\nrecall.  \n**Average precision** (AP) summarizes such a plot as the weighted mean of\nprecisions achieved at each threshold, with the increase in recall from the\nprevious threshold used as the weight:  \n\\(\\text{AP} = \\sum_n (R_n - R_{n-1}) P_n\\)  \nwhere \\(P_n\\) and \\(R_n\\) are the precision and recall at the\nnth threshold. A pair \\((R_k, P_k)\\) is referred to as an\n*operating point*.  \nAP and the trapezoidal area under the operating points\n(`sklearn.metrics.auc`) are common ways to summarize a precision-recall\ncurve that lead to different results. Read more in the\nUser Guide.  \nPrecision-recall curves are typically used in binary classification to study",
+                "search_text": "scikit-learn\nprecision_recall_example\nPrecision-Recall\n\nin the threshold considerably reduces precision, with only a minor gain in\nrecall.  \n**Average precision** (AP) summarizes such a plot as the weighted mean of\nprecisions achieved at each threshold, with the increase in recall from the\nprevious threshold used as the weight:  \n\\(\\text{AP} = \\sum_n (R_n - R_{n-1}) P_n\\)  \nwhere \\(P_n\\) and \\(R_n\\) are the precision and recall at the\nnth threshold. A pair \\((R_k, P_k)\\) is referred to as an\n*operating point*.  \nAP and the trapezoidal area under the operating points\n(`sklearn.metrics.auc`) are common ways to summarize a precision-recall\ncurve that lead to different results. Read more in the\nUser Guide.  \nPrecision-recall curves are typically used in binary classification to study",
+                "token_count": 200,
+                "search_token_count": 214,
+                "score": 0.015384615384615385,
+                "rank": 5,
+                "bm25_score": null,
+                "bm25_rank": null,
+                "dense_score": 0.1284182071685791,
+                "dense_rank": 5
+            }
+        ],
+        "retrieval_hit": null,
+        "citation_validation": {
+            "cited_source_ids": [],
+            "valid_source_ids": [],
+            "invalid_source_ids": [],
+            "citations_valid": true
+        },
+        "citation_validity": null,
+        "citation_present": false,
+        "latency": {
+            "retrieval_seconds": 0.015548399998806417,
+            "generation_seconds": 0.9622619999572635,
+            "total_seconds": 0.9780112000298686
+        },
+        "manual_evaluation": {
+            "correctness": null,
+            "groundedness": null,
+            "appropriate_abstention": null,
+            "failure_type": null,
+            "notes": null
+        }
+    }
+]

@@ -1,0 +1,141 @@
+
+[
+    {
+        "query_id": "AGT-001",
+        "category": "knowledge",
+        "query": "What is weighted precision?",
+        "expected_tools": ["retrieve_knowledge"],
+        "expected_answer": "Average per-class precision weighted by true class support.",
+        "rag_query_id": "RET-006",
+        "development_query": true
+    },
+    {
+        "query_id": "AGT-002",
+        "category": "knowledge",
+        "query": "How reliable are the positive predictions?",
+        "expected_tools": ["retrieve_knowledge"],
+        "expected_answer": "Precision measures the proportion of predicted positives that are actually positive: TP/(TP+FP).",
+        "rag_query_id": "RET-011",
+        "development_query": true
+    },
+    {
+        "query_id": "AGT-003",
+        "category": "knowledge",
+        "query": "What happens if my classifier never predicts a positive sample?",
+        "expected_tools": ["retrieve_knowledge"],
+        "expected_answer": "TP and FP are zero. Precision is undefined and defaults to zero with a warning in scikit-learn. Recall is zero if actual positives exist.",
+        "rag_query_id": "RET-013",
+        "development_query": true
+    },
+    {
+        "query_id": "AGT-004",
+        "category": "experiment",
+        "query": "Which experiment achieved the highest validation recall?",
+        "expected_tools": ["rank_experiments"],
+        "expected_arguments": {
+            "metric": "recall",
+            "split": "validation"
+        },
+        "expected_answer": "lr_weighted, with validation recall 0.7210526315789474.",
+        "development_query": true
+    },
+    {
+        "query_id": "AGT-005",
+        "category": "experiment",
+        "query": "Which experiment achieved the highest validation F1?",
+        "expected_tools": ["rank_experiments"],
+        "expected_arguments": {
+            "metric": "f1",
+            "split": "validation"
+        },
+        "expected_answer": "xgb_weight_10, with validation F1 0.2533532041728763.",
+        "development_query": false
+    },
+    {
+        "query_id": "AGT-006",
+        "category": "experiment",
+        "query": "Compare xgb_baseline and xgb_weight_10.",
+        "expected_tools": ["compare_experiments"],
+        "expected_arguments": {
+            "experiment_a": "xgb_baseline",
+            "experiment_b": "xgb_weight_10"
+        },
+        "expected_answer": "Both use validation data. Weight 10 reduces precision by 0.093481, improves recall by 0.022807, F1 by 0.030788, ROC-AUC by 0.002409 and average precision by 0.008238.",
+        "development_query": false
+    },
+    {
+        "query_id": "AGT-007",
+        "category": "experiment",
+        "query": "Find the threshold for xgb_weight_100 that maximizes recall while maintaining at least 80% precision.",
+        "expected_tools": ["find_threshold"],
+        "expected_arguments": {
+            "experiment_id": "xgb_weight_100",
+            "min_precision": 0.8,
+            "optimize_metric": "recall"
+        },
+        "expected_answer": "Best recorded validation threshold is 0.8, with precision 0.8415841584 and recall 0.1491228070.",
+        "development_query": true
+    },
+    {
+        "query_id": "AGT-008",
+        "category": "combined",
+        "query": "Why does xgb_hour_tuned have a high ROC-AUC but relatively low recall?",
+        "expected_tools": [
+            "get_experiment",
+            "retrieve_knowledge"
+        ],
+        "expected_answer": "Test ROC-AUC is 0.950061 and recall is 0.446633 at threshold 0.306142. ROC-AUC evaluates ranking across thresholds, while recall depends on a specific operating threshold. If FPR is discussed, its correct formula is FP/(FP+TN).",
+        "development_query": true
+    },
+    {
+        "query_id": "AGT-009",
+        "category": "combined",
+        "query": "Why is accuracy misleading for lr_baseline?",
+        "expected_tools": [
+            "get_experiment",
+            "retrieve_knowledge"
+        ],
+        "expected_answer": "Validation accuracy is approximately 99.94%, but precision, recall and F1 are zero. The classifier predicts every sample as negative and misses all 570 positive instances. Class imbalance makes accuracy misleading.",
+        "development_query": false
+    },
+    {
+        "query_id": "AGT-010",
+        "category": "combined",
+        "query": "Explain why the threshold maximizing precision differs from the threshold maximizing recall for xgb_weight_100.",
+        "expected_tools": [
+            "analyze_thresholds",
+            "retrieve_knowledge"
+        ],
+        "expected_answer": "Best recorded precision is 0.940299 at threshold 0.9. Best recorded recall is 0.735088 at threshold 0.1. Lower thresholds classify more samples as positive, increasing or preserving recall but potentially introducing false positives.",
+        "development_query": false
+    },
+    {
+        "query_id": "AGT-011",
+        "category": "edge_case",
+        "query": "Compare xgb_baseline and xgb_hour_tuned.",
+        "expected_tools": ["compare_experiments"],
+        "expected_answer": "A direct performance comparison is inappropriate because xgb_baseline uses validation data and xgb_hour_tuned uses test data.",
+        "development_query": false
+    },
+    {
+        "query_id": "AGT-012",
+        "category": "edge_case",
+        "query": "Find a threshold for xgb_weight_100 achieving at least 95% precision.",
+        "expected_tools": ["find_threshold"],
+        "expected_arguments": {
+            "experiment_id": "xgb_weight_100",
+            "min_precision": 0.95
+        },
+        "expected_answer": "No recorded threshold satisfies the precision constraint. Do not invent or interpolate a threshold.",
+        "development_query": false
+    },
+    {
+        "query_id": "AGT-013",
+        "category": "edge_case",
+        "query": "Explain quantum entanglement.",
+        "expected_tools": [],
+        "expected_answer": "The question is outside the supported knowledge domain and the available documentation is insufficient.",
+        "rag_query_id": "RET-021",
+        "development_query": true
+    }
+]

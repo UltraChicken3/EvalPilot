@@ -1,0 +1,2267 @@
+[
+  {
+    "query_id": "RET-001",
+    "query": "What does precision_score calculate?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_roc_auc_score#004",
+      "sklearn_average_precision_score#002",
+      "sklearn_f1_score#005",
+      "sklearn_recall_score#004"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#002"
+    ],
+    "latency_ms": 1.6260999836958945,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-001",
+    "query": "What does precision_score calculate?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_average_precision_score#000",
+      "sklearn_precision_score#006",
+      "sklearn_recall_score#006",
+      "sklearn_average_precision_score#003"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#002"
+    ],
+    "latency_ms": 15.789599972777069,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-001",
+    "query": "What does precision_score calculate?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_precision_score#000",
+      "sklearn_roc_auc_score#004",
+      "sklearn_average_precision_score#000",
+      "sklearn_average_precision_score#002"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#002"
+    ],
+    "latency_ms": 18.580399977508932,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-002",
+    "query": "What does zero_division do?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#015",
+      "sklearn_f1_score#005",
+      "sklearn_f1_score#009",
+      "sklearn_recall_score#009",
+      "sklearn_precision_score#008"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#005",
+      "sklearn_recall_score#005",
+      "sklearn_f1_score#006"
+    ],
+    "latency_ms": 2.462000004015863,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-002",
+    "query": "What does zero_division do?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_score#007",
+      "sklearn_classification_metrics#045",
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#124",
+      "sklearn_classification_metrics#110"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#005",
+      "sklearn_recall_score#005",
+      "sklearn_f1_score#006"
+    ],
+    "latency_ms": 14.912799990270287,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-002",
+    "query": "What does zero_division do?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_f1_score#009",
+      "sklearn_classification_metrics#035",
+      "sklearn_precision_recall_example#015",
+      "sklearn_precision_score#007",
+      "sklearn_f1_score#005"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#005",
+      "sklearn_recall_score#005",
+      "sklearn_f1_score#006"
+    ],
+    "latency_ms": 15.757700020913035,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-003",
+    "query": "What causes UndefinedMetricWarning?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#007",
+      "sklearn_classification_threshold_tuning#000",
+      "sklearn_classification_metrics#125",
+      "sklearn_f1_score#007"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#007",
+      "sklearn_f1_score#007",
+      "sklearn_classification_metrics#124",
+      "sklearn_classification_metrics#125"
+    ],
+    "latency_ms": 1.6275999951176345,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-003",
+    "query": "What causes UndefinedMetricWarning?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#124",
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#007",
+      "sklearn_classification_metrics#123"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#007",
+      "sklearn_f1_score#007",
+      "sklearn_classification_metrics#124",
+      "sklearn_classification_metrics#125"
+    ],
+    "latency_ms": 14.283499971497804,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-003",
+    "query": "What causes UndefinedMetricWarning?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#007",
+      "sklearn_classification_metrics#124",
+      "sklearn_precision_score#006",
+      "sklearn_f1_score#007"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#007",
+      "sklearn_f1_score#007",
+      "sklearn_classification_metrics#124",
+      "sklearn_classification_metrics#125"
+    ],
+    "latency_ms": 13.105199963320047,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.8333333333333334,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-004",
+    "query": "What is TunedThresholdClassifierCV?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#000",
+      "sklearn_classification_threshold_tuning#006",
+      "sklearn_classification_threshold_tuning#007",
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#004"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_threshold_tuning#008"
+    ],
+    "latency_ms": 1.5940999728627503,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 0.25
+      }
+    }
+  },
+  {
+    "query_id": "RET-004",
+    "query": "What is TunedThresholdClassifierCV?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_threshold_tuning#012",
+      "sklearn_classification_threshold_tuning#007",
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#010"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_threshold_tuning#008"
+    ],
+    "latency_ms": 16.062500013504177,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-004",
+    "query": "What is TunedThresholdClassifierCV?",
+    "category": "exact_identifier",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_threshold_tuning#007",
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#000",
+      "sklearn_classification_threshold_tuning#006"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_threshold_tuning#008"
+    ],
+    "latency_ms": 15.048600034788251,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-005",
+    "query": "What does average_precision_score calculate?",
+    "category": "exact_identifier",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_average_precision_score#002",
+      "sklearn_roc_auc_score#004",
+      "sklearn_precision_score#004",
+      "sklearn_f1_score#005",
+      "sklearn_recall_score#004"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#005"
+    ],
+    "latency_ms": 1.587799983099103,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-005",
+    "query": "What does average_precision_score calculate?",
+    "category": "exact_identifier",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_average_precision_score#003",
+      "sklearn_precision_recall_example#042"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#005"
+    ],
+    "latency_ms": 12.761899968609214,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-005",
+    "query": "What does average_precision_score calculate?",
+    "category": "exact_identifier",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#037",
+      "sklearn_average_precision_score#003",
+      "sklearn_average_precision_score#004",
+      "sklearn_average_precision_score#002",
+      "sklearn_average_precision_score#000"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#005"
+    ],
+    "latency_ms": 16.731399984564632,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-006",
+    "query": "What is weighted precision?",
+    "category": "conceptual",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#097",
+      "sklearn_recall_score#004",
+      "sklearn_precision_score#004"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#056"
+    ],
+    "latency_ms": 1.9020999898202717,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.2
+      }
+    }
+  },
+  {
+    "query_id": "RET-006",
+    "query": "What is weighted precision?",
+    "category": "conceptual",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#018",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_score#000",
+      "sklearn_precision_recall_example#005",
+      "sklearn_average_precision_score#000"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#056"
+    ],
+    "latency_ms": 15.890900045633316,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-006",
+    "query": "What is weighted precision?",
+    "category": "conceptual",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#044",
+      "sklearn_average_precision_score#000",
+      "sklearn_precision_score#004",
+      "sklearn_classification_metrics#036",
+      "sklearn_classification_threshold_tuning#000"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#056"
+    ],
+    "latency_ms": 16.95709995692596,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.3333333333333333
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "query_id": "RET-007",
+    "query": "What is macro averaging?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#050",
+      "sklearn_classification_metrics#008",
+      "sklearn_roc_auc_score#003",
+      "sklearn_f1_score#004",
+      "sklearn_precision_score#003"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_recall_score#004",
+      "sklearn_f1_score#004",
+      "sklearn_f1_score#005",
+      "sklearn_average_precision_score#002",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#055"
+    ],
+    "latency_ms": 2.055399992968887,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.14285714285714285,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.2857142857142857,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-007",
+    "query": "What is macro averaging?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#050",
+      "sklearn_classification_metrics#007",
+      "sklearn_roc_auc_score#003",
+      "sklearn_classification_metrics#097"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_recall_score#004",
+      "sklearn_f1_score#004",
+      "sklearn_f1_score#005",
+      "sklearn_average_precision_score#002",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#055"
+    ],
+    "latency_ms": 12.732300034258515,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.14285714285714285,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.14285714285714285,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.14285714285714285,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-007",
+    "query": "What is macro averaging?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#050",
+      "sklearn_classification_metrics#008",
+      "sklearn_roc_auc_score#003",
+      "sklearn_f1_score#004",
+      "sklearn_classification_metrics#098"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_recall_score#004",
+      "sklearn_f1_score#004",
+      "sklearn_f1_score#005",
+      "sklearn_average_precision_score#002",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#055"
+    ],
+    "latency_ms": 16.02039998397231,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.14285714285714285,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.2857142857142857,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-008",
+    "query": "How is F1 calculated?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_f1_score#001",
+      "sklearn_f1_score#000",
+      "sklearn_precision_recall_example#018",
+      "sklearn_classification_metrics#126",
+      "sklearn_f1_score#002"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#045"
+    ],
+    "latency_ms": 1.858700008597225,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-008",
+    "query": "How is F1 calculated?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_f1_score#001",
+      "sklearn_f1_score#010",
+      "sklearn_f1_score#006",
+      "sklearn_f1_score#007"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#045"
+    ],
+    "latency_ms": 16.56000001821667,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-008",
+    "query": "How is F1 calculated?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_f1_score#001",
+      "sklearn_f1_score#000",
+      "sklearn_f1_score#006",
+      "sklearn_f1_score#002",
+      "sklearn_precision_recall_example#018"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#045"
+    ],
+    "latency_ms": 14.868199999909848,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-009",
+    "query": "What does ROC-AUC measure?",
+    "category": "conceptual",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_roc_auc_score#007",
+      "sklearn_classification_metrics#005",
+      "sklearn_classification_metrics#096",
+      "sklearn_classification_metrics#090",
+      "sklearn_classification_metrics#095"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_roc_auc_score#000",
+      "sklearn_roc_auc_score#007",
+      "sklearn_classification_metrics#088",
+      "sklearn_classification_metrics#090"
+    ],
+    "latency_ms": 1.576900016516447,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-009",
+    "query": "What does ROC-AUC measure?",
+    "category": "conceptual",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_roc_auc_score#007",
+      "sklearn_roc_auc_score#002",
+      "sklearn_roc_auc_score#004",
+      "sklearn_classification_metrics#098",
+      "sklearn_roc_auc_score#006"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_roc_auc_score#000",
+      "sklearn_roc_auc_score#007",
+      "sklearn_classification_metrics#088",
+      "sklearn_classification_metrics#090"
+    ],
+    "latency_ms": 12.195300019811839,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-009",
+    "query": "What does ROC-AUC measure?",
+    "category": "conceptual",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_roc_auc_score#007",
+      "sklearn_classification_metrics#098",
+      "sklearn_classification_metrics#095",
+      "sklearn_classification_metrics#090",
+      "sklearn_classification_metrics#005"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_roc_auc_score#000",
+      "sklearn_roc_auc_score#007",
+      "sklearn_classification_metrics#088",
+      "sklearn_classification_metrics#090"
+    ],
+    "latency_ms": 15.170399972703308,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.25,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-010",
+    "query": "What is a confusion matrix?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#081",
+      "sklearn_confusion_matrix#000",
+      "sklearn_classification_metrics#024",
+      "sklearn_classification_metrics#029",
+      "sklearn_classification_metrics#028"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_confusion_matrix#000",
+      "sklearn_confusion_matrix#002",
+      "sklearn_classification_metrics#024"
+    ],
+    "latency_ms": 1.806700020097196,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-010",
+    "query": "What is a confusion matrix?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#025",
+      "sklearn_classification_metrics#024",
+      "sklearn_confusion_matrix#000",
+      "sklearn_confusion_matrix#002",
+      "sklearn_confusion_matrix#003"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_confusion_matrix#000",
+      "sklearn_confusion_matrix#002",
+      "sklearn_classification_metrics#024"
+    ],
+    "latency_ms": 12.352599995210767,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-010",
+    "query": "What is a confusion matrix?",
+    "category": "conceptual",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_confusion_matrix#000",
+      "sklearn_classification_metrics#024",
+      "sklearn_classification_metrics#025",
+      "sklearn_confusion_matrix#003",
+      "sklearn_classification_metrics#083"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_confusion_matrix#000",
+      "sklearn_confusion_matrix#002",
+      "sklearn_classification_metrics#024"
+    ],
+    "latency_ms": 14.58189997356385,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-011",
+    "query": "How reliable are the positive predictions?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#034",
+      "sklearn_classification_metrics#123",
+      "sklearn_precision_recall_example#038",
+      "sklearn_precision_score#006",
+      "sklearn_classification_metrics#089"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#002",
+      "sklearn_precision_recall_example#003"
+    ],
+    "latency_ms": 2.687699976377189,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-011",
+    "query": "How reliable are the positive predictions?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_classification_metrics#117",
+      "sklearn_roc_auc_score#008",
+      "sklearn_classification_metrics#043",
+      "sklearn_classification_metrics#042"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#002",
+      "sklearn_precision_recall_example#003"
+    ],
+    "latency_ms": 12.832299980800599,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-011",
+    "query": "How reliable are the positive predictions?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_precision_recall_example#034",
+      "sklearn_classification_metrics#123",
+      "sklearn_classification_metrics#117",
+      "sklearn_precision_recall_example#038"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#002",
+      "sklearn_precision_recall_example#003"
+    ],
+    "latency_ms": 13.419500028248876,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-012",
+    "query": "What fraction of actual positive cases were identified?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#001",
+      "sklearn_classification_metrics#088",
+      "sklearn_classification_metrics#013",
+      "sklearn_classification_metrics#124",
+      "sklearn_classification_metrics#043"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_recall_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#002",
+      "sklearn_precision_recall_example#004",
+      "sklearn_precision_recall_example#001"
+    ],
+    "latency_ms": 2.203900017775595,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.2,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.2,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.2,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-012",
+    "query": "What fraction of actual positive cases were identified?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#121",
+      "sklearn_classification_metrics#124",
+      "sklearn_precision_recall_example#001",
+      "sklearn_classification_metrics#118",
+      "sklearn_classification_metrics#123"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_recall_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#002",
+      "sklearn_precision_recall_example#004",
+      "sklearn_precision_recall_example#001"
+    ],
+    "latency_ms": 14.936499996110797,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.2,
+        "rr": 0.3333333333333333
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.2,
+        "rr": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "query_id": "RET-012",
+    "query": "What fraction of actual positive cases were identified?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#001",
+      "sklearn_classification_metrics#124",
+      "sklearn_classification_metrics#121",
+      "sklearn_classification_metrics#123",
+      "sklearn_classification_metrics#088"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_recall_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_precision_recall_example#002",
+      "sklearn_precision_recall_example#004",
+      "sklearn_precision_recall_example#001"
+    ],
+    "latency_ms": 16.30479999585077,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.2,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.2,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.2,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-013",
+    "query": "What happens if my classifier never predicts a positive sample?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#124",
+      "sklearn_precision_recall_curve#001",
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_metrics#119",
+      "sklearn_classification_threshold_tuning#008"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#123",
+      "sklearn_precision_recall_example#002"
+    ],
+    "latency_ms": 3.0485999886877835,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-013",
+    "query": "What happens if my classifier never predicts a positive sample?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#124",
+      "sklearn_classification_metrics#123",
+      "sklearn_precision_recall_curve#001",
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_classification_metrics#122"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#123",
+      "sklearn_precision_recall_example#002"
+    ],
+    "latency_ms": 16.563400044105947,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-013",
+    "query": "What happens if my classifier never predicts a positive sample?",
+    "category": "semantic",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#124",
+      "sklearn_precision_recall_curve#001",
+      "sklearn_classification_metrics#123",
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_metrics#119"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#006",
+      "sklearn_precision_score#007",
+      "sklearn_recall_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#123",
+      "sklearn_precision_recall_example#002"
+    ],
+    "latency_ms": 17.55869999760762,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 0.3333333333333333
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "query_id": "RET-014",
+    "query": "How can I prioritize detecting more positive cases?",
+    "category": "semantic",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_f1_score#007",
+      "sklearn_classification_metrics#123",
+      "sklearn_roc_auc_score#000",
+      "sklearn_precision_recall_example#038"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_precision_recall_example#004"
+    ],
+    "latency_ms": 1.959000015631318,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-014",
+    "query": "How can I prioritize detecting more positive cases?",
+    "category": "semantic",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_classification_metrics#026",
+      "sklearn_classification_metrics#102",
+      "sklearn_classification_metrics#001",
+      "sklearn_classification_metrics#027"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_precision_recall_example#004"
+    ],
+    "latency_ms": 13.516900013200939,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-014",
+    "query": "How can I prioritize detecting more positive cases?",
+    "category": "semantic",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_f1_score#007",
+      "sklearn_classification_metrics#026",
+      "sklearn_classification_metrics#123",
+      "sklearn_classification_metrics#102"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_precision_recall_example#004"
+    ],
+    "latency_ms": 17.638200020883232,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-015",
+    "query": "How can I combine precision and recall into one metric?",
+    "category": "semantic",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#005",
+      "sklearn_precision_recall_example#038",
+      "sklearn_classification_metrics#050",
+      "sklearn_classification_threshold_tuning#010",
+      "sklearn_classification_metrics#009"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#045"
+    ],
+    "latency_ms": 2.557799976784736,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-015",
+    "query": "How can I combine precision and recall into one metric?",
+    "category": "semantic",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#042",
+      "sklearn_precision_recall_curve#000",
+      "sklearn_precision_recall_example#000",
+      "sklearn_classification_metrics#044"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#045"
+    ],
+    "latency_ms": 14.333900006022304,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.2
+      }
+    }
+  },
+  {
+    "query_id": "RET-015",
+    "query": "How can I combine precision and recall into one metric?",
+    "category": "semantic",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#005",
+      "sklearn_precision_recall_example#001",
+      "sklearn_precision_recall_example#038",
+      "sklearn_precision_recall_example#042",
+      "sklearn_classification_metrics#050"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_f1_score#000",
+      "sklearn_classification_metrics#044",
+      "sklearn_classification_metrics#045"
+    ],
+    "latency_ms": 15.694500005338341,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "5": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-016",
+    "query": "How does lowering the classification threshold affect recall?",
+    "category": "complex",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#004",
+      "sklearn_precision_recall_example#003",
+      "sklearn_precision_recall_example#038",
+      "sklearn_classification_metrics#037",
+      "sklearn_classification_threshold_tuning#006"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_recall_example#004",
+      "sklearn_classification_threshold_tuning#003"
+    ],
+    "latency_ms": 2.7256999746896327,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-016",
+    "query": "How does lowering the classification threshold affect recall?",
+    "category": "complex",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#004",
+      "sklearn_precision_recall_example#003",
+      "sklearn_classification_threshold_tuning#003",
+      "sklearn_precision_recall_curve#004",
+      "sklearn_precision_recall_example#001"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_recall_example#004",
+      "sklearn_classification_threshold_tuning#003"
+    ],
+    "latency_ms": 13.527899980545044,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-016",
+    "query": "How does lowering the classification threshold affect recall?",
+    "category": "complex",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#004",
+      "sklearn_precision_recall_example#003",
+      "sklearn_precision_recall_example#005",
+      "sklearn_precision_recall_example#038",
+      "sklearn_classification_threshold_tuning#003"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_recall_example#004",
+      "sklearn_classification_threshold_tuning#003"
+    ],
+    "latency_ms": 16.408300027251244,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-017",
+    "query": "Why should threshold tuning not use the training data?",
+    "category": "complex",
+    "development_query": true,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#005",
+      "sklearn_classification_threshold_tuning#009",
+      "sklearn_classification_threshold_tuning#012",
+      "sklearn_classification_threshold_tuning#010"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#009"
+    ],
+    "latency_ms": 2.973299997393042,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-017",
+    "query": "Why should threshold tuning not use the training data?",
+    "category": "complex",
+    "development_query": true,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#007",
+      "sklearn_classification_threshold_tuning#012",
+      "sklearn_classification_threshold_tuning#002"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#009"
+    ],
+    "latency_ms": 14.213099959306419,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-017",
+    "query": "Why should threshold tuning not use the training data?",
+    "category": "complex",
+    "development_query": true,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_threshold_tuning#012",
+      "sklearn_classification_threshold_tuning#009",
+      "sklearn_classification_threshold_tuning#007"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#008",
+      "sklearn_classification_threshold_tuning#009"
+    ],
+    "latency_ms": 15.643599967006594,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-018",
+    "query": "What is the difference between micro and macro averaging?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#050",
+      "sklearn_roc_auc_score#003",
+      "sklearn_f1_score#004",
+      "sklearn_classification_metrics#098",
+      "sklearn_classification_metrics#008"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_recall_score#004",
+      "sklearn_f1_score#004",
+      "sklearn_average_precision_score#002",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#009"
+    ],
+    "latency_ms": 2.439000003505498,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 0.3333333333333333
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "query_id": "RET-018",
+    "query": "What is the difference between micro and macro averaging?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#050",
+      "sklearn_roc_auc_score#003",
+      "sklearn_classification_metrics#007",
+      "sklearn_classification_metrics#009"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_recall_score#004",
+      "sklearn_f1_score#004",
+      "sklearn_average_precision_score#002",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#009"
+    ],
+    "latency_ms": 12.956999999005347,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-018",
+    "query": "What is the difference between micro and macro averaging?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_metrics#050",
+      "sklearn_roc_auc_score#003",
+      "sklearn_classification_metrics#008",
+      "sklearn_f1_score#004",
+      "sklearn_classification_metrics#098"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_precision_score#004",
+      "sklearn_recall_score#004",
+      "sklearn_f1_score#004",
+      "sklearn_average_precision_score#002",
+      "sklearn_classification_metrics#008",
+      "sklearn_classification_metrics#009"
+    ],
+    "latency_ms": 17.01619999948889,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.16666666666666666,
+        "rr": 0.3333333333333333
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "query_id": "RET-019",
+    "query": "How does average precision summarize the precision-recall curve?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#038",
+      "sklearn_precision_recall_example#005",
+      "sklearn_classification_metrics#037",
+      "sklearn_classification_metrics#098",
+      "sklearn_precision_recall_example#004"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#005"
+    ],
+    "latency_ms": 2.353499992750585,
+    "metrics": {
+      "1": {
+        "hit": 0,
+        "recall": 0.0,
+        "rr": 0.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 0.5
+      }
+    }
+  },
+  {
+    "query_id": "RET-019",
+    "query": "How does average precision summarize the precision-recall curve?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#005",
+      "sklearn_average_precision_score#000",
+      "sklearn_precision_recall_example#042",
+      "sklearn_classification_metrics#040",
+      "sklearn_classification_metrics#037"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#005"
+    ],
+    "latency_ms": 14.917699969373643,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-019",
+    "query": "How does average precision summarize the precision-recall curve?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_precision_recall_example#005",
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#006",
+      "sklearn_precision_recall_example#038"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_average_precision_score#000",
+      "sklearn_classification_metrics#037",
+      "sklearn_precision_recall_example#005"
+    ],
+    "latency_ms": 16.75249997060746,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-020",
+    "query": "How can I manually set a classifier decision threshold?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "bm25",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#011",
+      "sklearn_classification_threshold_tuning#005",
+      "sklearn_classification_threshold_tuning#009",
+      "sklearn_classification_threshold_tuning#004",
+      "sklearn_classification_metrics#073"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#011",
+      "sklearn_classification_threshold_tuning#001"
+    ],
+    "latency_ms": 2.326899964828044,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-020",
+    "query": "How can I manually set a classifier decision threshold?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "dense",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#011",
+      "sklearn_classification_threshold_tuning#001",
+      "sklearn_classification_threshold_tuning#009",
+      "sklearn_classification_threshold_tuning#002",
+      "sklearn_classification_threshold_tuning#000"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#011",
+      "sklearn_classification_threshold_tuning#001"
+    ],
+    "latency_ms": 15.153700020164251,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  },
+  {
+    "query_id": "RET-020",
+    "query": "How can I manually set a classifier decision threshold?",
+    "category": "complex",
+    "development_query": false,
+    "retriever": "hybrid",
+    "retrieved_chunk_ids": [
+      "sklearn_classification_threshold_tuning#011",
+      "sklearn_classification_threshold_tuning#009",
+      "sklearn_classification_threshold_tuning#005",
+      "sklearn_classification_threshold_tuning#000",
+      "sklearn_classification_threshold_tuning#010"
+    ],
+    "relevant_chunk_ids": [
+      "sklearn_classification_threshold_tuning#011",
+      "sklearn_classification_threshold_tuning#001"
+    ],
+    "latency_ms": 18.05910002440214,
+    "metrics": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      }
+    }
+  }
+]
