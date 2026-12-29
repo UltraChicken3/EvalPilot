@@ -3,8 +3,8 @@ import json
 
 def normalize_document(document: dict) -> dict:
     
-    path = Path("data/processed/documentation") / f"{name}.md"
     name = document["name"]
+    path = Path("data/processed/documentation") / f"{name}.md"
     url = document["url"]
     topic = document["topic"]
     document_type = document["document_type"]
