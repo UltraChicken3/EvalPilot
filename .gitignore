@@ -225,3 +225,44 @@ __marimo__/
 .streamlit/secrets.toml
 
 temp_scripts/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Downloaded documentation
+data/raw/documentation/
+
+# Temporary development outputs
+*.log
+*.tmp
+
+# Local model and index caches
+.cache/
+models/
+*.faiss
