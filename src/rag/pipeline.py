@@ -57,7 +57,7 @@ def validate_citations(answer: str, sources: list[dict]) -> dict:
         
 
 SYSTEM_PROMPT = """
-                You are ExperimentIQ, a machine learning experimentation
+                You are EvalPilot, a machine learning experimentation
                 assistant.
 
                 Answer the user's question using only the supplied evidence.

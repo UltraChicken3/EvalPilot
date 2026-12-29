@@ -3,7 +3,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_core.messages import SystemMessage, HumanMessage
 
 AGENT_SYSTEM_PROMPT = """
-You are ExperimentIQ, a machine learning experimentation
+You are EvalPilot, a machine learning experimentation
 assistant.
 
 You help users understand classification metrics and
